@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Siswa - E-Learning PKBM Alimmutamad</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f46e5'/><text x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login">
+
+<div class="lg">
+
+  <a href="landing-siswa.html" class="lg-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    Kembali
+  </a>
+
+  <div class="lg-logo">A</div>
+  <h1>Login Siswa</h1>
+  <p>Masuk dengan email &amp; password dari admin PKBM.</p>
+
+  <form id="form-login-siswa" class="form">
+
+    <label>
+      Email
+      <input type="email" id="email-siswa" placeholder="nama@siswa.pkbm.sch.id" required autocomplete="username">
+    </label>
+
+    <label>
+      Password
+      <input type="password" id="password-siswa" placeholder="••••••••" required autocomplete="current-password">
+    </label>
+
+    <p id="login-msg-siswa" class="login-msg"></p>
+
+    <button class="btn" type="submit" style="width:100%;padding:12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+      Masuk sebagai Siswa
+    </button>
+
+  </form>
+
+  <p style="text-align:center;font-size:13px;color:var(--t2);margin-top:18px">
+    Belum punya akun? <b>Hubungi admin PKBM</b>
+  </p>
+
+  <div class="akun-demo-wrap">
+    <p style="font-size:12px;color:var(--t2);margin:20px 0 10px">
+      Akun demo siswa — klik untuk isi otomatis:
+    </p>
+    <div style="display:grid;gap:8px">
+      <button class="btn-peran akun-demo-siswa" type="button"
+              data-email="siti@siswa.pkbm.sch.id" data-pass="siswa123">
+        <b>Siti Aisyah</b><small>siti@siswa.pkbm.sch.id / siswa123</small>
+      </button>
+      <button class="btn-peran akun-demo-siswa" type="button"
+              data-email="budi@siswa.pkbm.sch.id" data-pass="siswa123">
+        <b>Budi Santoso</b><small>budi@siswa.pkbm.sch.id / siswa123</small>
+      </button>
+    </div>
+  </div>
+
+  <p class="lg-foot">© 2026 PKBM Alimmutamad</p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
