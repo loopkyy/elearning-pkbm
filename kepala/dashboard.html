@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beranda Kepala PKBM - E-Learning PKBM Alimmutamad</title>
+<link rel="icon" type="image/png" href="../img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <div class="nav-section">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
+    <a href="validasi-nilai.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Validasi Nilai</a>
+    <a href="validasi-skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Validasi SKL</a>
+    <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
+    <div class="sidebar-foot">
+      <a href="profil.html" class="sidebar-user"><div class="av">K</div><div class="info"><b>Kepala PKBM</b><small>Kepala PKBM</small></div></a>
+      <a href="#" data-logout class="nav-link" style="color:#c1272d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Keluar</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-topbar">
+      <div><h1 id="sapa-nama">Halo, Kepala PKBM! 👋</h1><p>Pantau kondisi e-learning dan validasi pengajuan.</p></div>
+      <button class="btn-hamburger" id="btn-hamburger"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+
+    <div class="grid grid-4" style="grid-template-columns:repeat(4,1fr); margin-bottom:24px">
+      <div class="stat-card green"><div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><div class="stat-num">248</div><div class="stat-label">Siswa Aktif</div></div>
+      <div class="stat-card orange"><div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><div class="stat-num">12</div><div class="stat-label">Tutor</div></div>
+      <div class="stat-card"><div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg></div><div class="stat-num">81</div><div class="stat-label">Rata-rata Nilai</div></div>
+      <div class="stat-card red"><div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><div class="stat-num">3</div><div class="stat-label">Menunggu Validasi</div></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-title"><h2>Perlu Divalidasi</h2></div>
+        <div class="activity">
+          <div class="activity-item">
+            <div class="act-av" style="background:#fef3c7;color:#d97706">V</div>
+            <div class="act-body">
+              <p><b>Nilai Rapor — Paket C Kelas 12</b></p>
+              <small>Diajukan Ahmad Fauzi · Matematika</small>
+            </div>
+            <a class="btn kecil" href="validasi-nilai.html" style="margin-left:auto; align-self:center">Validasi</a>
+          </div>
+          <div class="activity-item">
+            <div class="act-av" style="background:#fef3c7;color:#d97706">V</div>
+            <div class="act-body">
+              <p><b>SKL — Paket B Kelas 9</b></p>
+              <small>Diajukan Rina Marlina · 20 siswa</small>
+            </div>
+            <a class="btn kecil" href="validasi-skl.html" style="margin-left:auto; align-self:center">Validasi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>Rata-rata Kehadiran Siswa</h2></div>
+        <div class="bar"><span>Paket A</span><div><i style="width:92%"></i></div><b>92%</b></div>
+        <div class="bar"><span>Paket B</span><div><i style="width:89%"></i></div><b>89%</b></div>
+        <div class="bar"><span>Paket C</span><div><i style="width:94%"></i></div><b>94%</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><h2>Rata-rata Nilai per Mapel</h2></div>
+      <div class="grid grid-2">
+        <div>
+          <div class="bar"><span>Matematika</span><div><i style="width:78%"></i></div><b>78%</b></div>
+          <div class="bar"><span>Bahasa Indonesia</span><div><i style="width:84%"></i></div><b>84%</b></div>
+        </div>
+        <div>
+          <div class="bar"><span>PAI</span><div><i style="width:90%"></i></div><b>90%</b></div>
+          <div class="bar"><span>IPA</span><div><i style="width:76%"></i></div><b>76%</b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/kepala.js"></script>
+</body>
+</html>
