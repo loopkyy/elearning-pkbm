@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absen Guru - E-Learning Tutor</title>
+<link rel="icon" type="image/png" href="../img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <div class="nav-section">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
+    <a href="upload-materi.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> Upload Materi</a>
+    <a href="tugas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Tugas</a>
+    <a href="ujian.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> UTS / UAS</a>
+    <a href="sesi-absen.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Sesi Absen</a>
+    <a href="absen-guru.html" class="nav-link aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Absen Saya</a>
+    <div class="nav-section">Akademik</div>
+    <a href="rekap-nilai.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Rekap Nilai</a>
+    <a href="validasi-skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Validasi SKL</a>
+    <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
+    <div class="sidebar-foot">
+      <a href="profil.html" class="sidebar-user"><div class="av">A</div><div class="info"><b>Ahmad Fauzi</b><small>Tutor</small></div></a>
+      <a href="#" data-logout class="nav-link" style="color:#c1272d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Keluar</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="main-topbar">
+      <div><h1>Presensi Tutor</h1><p>Catat kehadiran Anda sebelum memulai kegiatan belajar.</p></div>
+      <button class="btn-hamburger" id="btn-hamburger"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card">
+        <div class="card-title"><h2>Absensi Hari Ini</h2></div>
+        <form class="form" onsubmit="event.preventDefault(); toast('Absensi berhasil dicatat!', 'ok'); this.reset();">
+          <label>Tanggal <input type="date" required></label>
+          <label>Keterangan <select><option>Hadir (Mengajar)</option><option>Izin</option><option>Sakit</option></select></label>
+          <label>Lampiran Bukti (Jika izin/sakit) <input type="file"></label>
+          <button class="btn" type="submit">Submit Absensi</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>Riwayat Kehadiran</h2></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Tanggal</th><th class="col-center">Masuk</th><th class="col-center">Pulang</th><th class="col-center">Status</th></tr></thead>
+            <tbody>
+              <tr><td>04 Nov 2026</td><td class="col-center">07.45</td><td class="col-center">13.10</td><td class="col-center"><span class="bd ok">Hadir</span></td></tr>
+              <tr><td>03 Nov 2026</td><td class="col-center mut">-</td><td class="col-center mut">-</td><td class="col-center"><span class="bd warn">Izin</span></td></tr>
+              <tr><td>02 Nov 2026</td><td class="col-center">07.50</td><td class="col-center">13.05</td><td class="col-center"><span class="bd ok">Hadir</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/guru.js"></script>
+</body>
+</html>
