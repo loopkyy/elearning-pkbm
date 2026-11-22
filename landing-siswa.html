@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Selamat Datang - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/Logo_pkbm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,11 +17,12 @@
     <img src="img/Logo_pkbm.png" alt="Logo" class="brand-logo-sm">
     <span>
       <b>PKBM Alimmutamad</b>
-      <small>E-Learning</small>
+      <small>E-Learning Siswa</small>
     </span>
   </a>
   <div class="landing-nav-links">
     <a href="#fitur">Fitur</a>
+    <a href="#program">Program</a>
     <a href="#cara">Cara Pakai</a>
     <a href="#faq">FAQ</a>
     <a href="login-siswa.html" class="btn kecil">Login Siswa</a>
@@ -29,15 +30,18 @@
 </header>
 
 <section class="hero">
-  <div class="hero-badge">✨ Belajar Tanpa Batas</div>
+  <div class="hero-badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"></path></svg>
+    Belajar Tanpa Batas
+  </div>
   <h1>
     Belajar di mana saja,<br>
     <span class="grad">kapan saja.</span>
   </h1>
   <p class="hero-sub">
-    E-Learning PKBM Alimmutamad hadir untuk memudahkan siswa belajar
-    secara mandiri — akses materi, kerjakan tugas, ikuti ujian, dan
-    pantau nilai Anda dalam satu platform.
+    E-Learning PKBM Alimmutamad hadir untuk memudahkan siswa <b>Paket B (SMP)</b>
+    dan <b>Paket C (SMA)</b> belajar secara mandiri — akses materi, kerjakan tugas,
+    ikuti ujian, dan pantau nilai Anda dalam satu platform.
   </p>
   <div class="hero-actions">
     <a href="login-siswa.html" class="btn besar">
@@ -47,10 +51,10 @@
     <a href="#fitur" class="btn ghost besar">Lihat Fitur</a>
   </div>
   <div class="hero-stats">
-    <div><b>248</b><span>Siswa Aktif</span></div>
-    <div><b>12</b><span>Tutor Berpengalaman</span></div>
-    <div><b>3</b><span>Program Paket (A/B/C)</span></div>
-    <div><b>92%</b><span>Rata-rata Kehadiran</span></div>
+    <div><b id="stat-siswa">0</b><span>Siswa Aktif</span></div>
+    <div><b id="stat-mapel">21</b><span>Mata Pelajaran</span></div>
+    <div><b>2</b><span>Program Paket (B &amp; C)</span></div>
+    <div><b id="stat-kehadiran">0%</b><span>Rata-rata Kehadiran</span></div>
   </div>
 </section>
 
@@ -68,7 +72,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
       </div>
       <h3>Materi Pembelajaran</h3>
-      <p>Unduh modul, PDF, PPT, dan video dari tutor kapan saja tanpa batas.</p>
+      <p>Unduh modul PDF, tonton video YouTube, atau buka tautan materi dari guru.</p>
     </div>
 
     <div class="fitur-card">
@@ -76,7 +80,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
       </div>
       <h3>Tugas Online</h3>
-      <p>Kerjakan tugas dari tutor, upload jawaban, dan pantau status penilaian.</p>
+      <p>Kerjakan tugas PG, essay, campuran, atau upload file — pantau status &amp; nilainya.</p>
     </div>
 
     <div class="fitur-card">
@@ -84,7 +88,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
       </div>
       <h3>Ujian Terjadwal</h3>
-      <p>Ikuti UTS &amp; UAS sesuai jadwal, dengan timer otomatis dan pengawasan.</p>
+      <p>Ikuti UTS &amp; UAS sesuai jadwal, dengan timer otomatis dan auto-submit saat waktu habis.</p>
     </div>
 
     <div class="fitur-card">
@@ -92,7 +96,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
       </div>
       <h3>Absensi Digital</h3>
-      <p>Absen via QR Code atau kode 6 digit — cepat, mudah, dan tercatat.</p>
+      <p>Absen dengan kode unik 6 digit — cepat, mudah, dan tercatat otomatis per sesi.</p>
     </div>
 
     <div class="fitur-card">
@@ -100,21 +104,67 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
       </div>
       <h3>Rapor &amp; Nilai</h3>
-      <p>Lihat nilai per semester dan rata-rata kumulatif dalam satu tempat.</p>
+      <p>Lihat nilai per mapel, rata-rata semester, dan predikat A–E setelah divalidasi Kepala PKBM.</p>
     </div>
 
     <div class="fitur-card">
-      <div class="fitur-icon" style="background:#fde8e8;color:#c1272d">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      <div class="fitur-icon" style="background:#fef3c7;color:#f59e0b">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
       </div>
-      <h3>SKL Resmi</h3>
-      <p>Dapatkan Surat Keterangan Lulus (SKL) resmi setelah dinyatakan lulus.</p>
+      <h3>Jadwal &amp; Timeline</h3>
+      <p>Pantau jadwal pelajaran hari ini, aktivitas kelas, dan berita terbaru dari PKBM.</p>
     </div>
 
   </div>
 </section>
 
-<section class="section section-alt" id="cara">
+<section class="section section-alt" id="program">
+  <div class="section-head">
+    <span class="section-tag">Program</span>
+    <h2>Kesetaraan untuk SMP &amp; SMA</h2>
+    <p>PKBM Alimmutamad menyelenggarakan dua program kesetaraan yang diakui resmi.</p>
+  </div>
+
+  <div class="grid grid-2" style="max-width:900px;margin:0 auto">
+
+    <div class="card" style="padding:24px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <span class="kelas-tag b" style="font-size:14px;padding:6px 14px">Paket B</span>
+        <b style="font-size:16px;color:var(--n)">Setara SMP</b>
+      </div>
+      <p style="font-size:14px;line-height:1.6;color:var(--t);margin-bottom:12px">
+        Untuk lulusan SD/sederajat yang ingin menyelesaikan pendidikan setara SMP.
+        Kurikulum Fase D dengan 11 mata pelajaran wajib.
+      </p>
+      <ul style="font-size:13px;line-height:1.8;color:var(--t2);padding-left:20px">
+        <li>Kelas 7, 8, dan 9</li>
+        <li>11 mapel</li>
+        <li>Ijazah setara SMP</li>
+        <li>Bisa lanjut ke Paket C</li>
+      </ul>
+    </div>
+
+    <div class="card" style="padding:24px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <span class="kelas-tag c" style="font-size:14px;padding:6px 14px">Paket C</span>
+        <b style="font-size:16px;color:var(--n)">Setara SMA</b>
+      </div>
+      <p style="font-size:14px;line-height:1.6;color:var(--t);margin-bottom:12px">
+        Untuk lulusan SMP/sederajat yang ingin menyelesaikan pendidikan setara SMA.
+        Fokus PKBM: vokasi, kewirausahaan, dan literasi digital.
+      </p>
+      <ul style="font-size:13px;line-height:1.8;color:var(--t2);padding-left:20px">
+        <li>Kelas 10, 11, dan 12</li>
+        <li>10 mapel</li>
+        <li>Ijazah setara SMA</li>
+        <li>Bisa lanjut ke perguruan tinggi</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="cara">
   <div class="section-head">
     <span class="section-tag">Cara Pakai</span>
     <h2>Mulai belajar dalam 3 langkah</h2>
@@ -139,13 +189,13 @@
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section section-alt" id="faq">
   <div class="section-head">
     <span class="section-tag">FAQ</span>
     <h2>Pertanyaan yang sering ditanyakan</h2>
   </div>
 
-  <div class="faq">
+   <div class="faq">
     <details>
       <summary>Bagaimana cara mendapatkan akun siswa?</summary>
       <p>Hubungi admin PKBM Alimmutamad secara langsung atau lewat WhatsApp. Admin akan membuatkan akun dan mengirimkan email &amp; password ke Anda.</p>
@@ -159,8 +209,16 @@
       <p>Hubungi admin PKBM untuk reset password. Admin akan membuatkan password baru untuk Anda.</p>
     </details>
     <details>
-      <summary>Apakah SKL langsung keluar setelah lulus?</summary>
-      <p>SKL akan muncul di akun Anda setelah semua nilai rapor divalidasi oleh Kepala PKBM. Ijazah asli dikeluarkan oleh Dinas Pendidikan.</p>
+      <summary>Apakah saya bisa lihat nilai secara real-time?</summary>
+      <p>Nilai tugas PG muncul otomatis setelah dikumpulkan. Nilai essay dan ujian muncul setelah dinilai guru. Rapor semester muncul setelah divalidasi Kepala PKBM.</p>
+    </details>
+    <details>
+      <summary>Bagaimana cara mengumpulkan tugas?</summary>
+      <p>Buka menu <b>Tugas</b>, pilih tugas yang aktif, lalu kerjakan langsung di platform. Untuk tugas upload, siapkan file PDF/DOCX/JPG (maks 5MB). Untuk PG dan essay, jawab langsung di form.</p>
+    </details>
+    <details>
+      <summary>Apakah absensi bisa dilakukan di luar jam sesi?</summary>
+      <p>Tidak. Absensi hanya bisa dilakukan saat sesi dibuka oleh guru. Kode unik 6 digit setiap siswa berbeda dan hanya berlaku di jam yang ditentukan.</p>
     </details>
   </div>
 </section>
@@ -183,11 +241,11 @@
   </div>
   <div>
     <b>Kontak</b>
-    <p>admin@pkbmalimmutamad.sch.id<br>0812-1111-2222</p>
+    <p>pkbmalimmutamad@gmail.com</p>
   </div>
   <div>
     <b>Alamat</b>
-    <p>Jl. Pendidikan No. 12, Kec. Sukamaju,<br>Kota Bandung</p>
+    <p> RT.008/RW.002, Dusun Manis, Jambar,<br>Kec. Nusaherang, Kabupaten Kuningan, Jawa Barat 45563</p>
   </div>
   <p class="landing-copy">© 2026 PKBM Alimmutamad. Semua hak dilindungi.</p>
 </footer>
@@ -195,5 +253,6 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/landing-siswa.js"></script>
 </body>
 </html>

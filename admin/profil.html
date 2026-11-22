@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profil Saya - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/Logo_pkbm.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <a href="dashboard.html" class="brand"><img src="../img/Logo_pkbm.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
     <div class="nav-section">Menu Utama</div>
     <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
     <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
     <div class="nav-section">Manajemen Data</div>
     <a href="data-guru.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Data Guru</a>
     <a href="data-siswa.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Data Siswa</a>
+    <a href="data-jadwal.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Data Jadwal</a>
     <a href="absen-guru.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Absen Guru</a>
     <a href="log-aktivitas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Log Aktivitas</a>
     <div class="sidebar-foot">
@@ -35,14 +36,14 @@
     <div class="grid grid-2" style="align-items:start">
       <div class="card">
         <div class="card-title"><h2>Informasi Pribadi</h2></div>
-        <form class="form" onsubmit="event.preventDefault(); toast('Profil disimpan!', 'ok');">
+        <form id="form-profil" class="form">
           <div class="form-row">
-            <label>Nama Lengkap <input type="text" value="Admin PKBM Alimmutamad"></label>
+            <label>Nama Lengkap <input type="text" id="profil-nama" required></label>
             <label>ID Admin <input type="text" value="ADM-2026-001" readonly></label>
           </div>
           <div class="form-row">
-            <label>Email <input type="email" value="admin@pkbm.sch.id"></label>
-            <label>No. HP <input type="tel" value="081211112222"></label>
+            <label>Email <input type="email" id="profil-email" required></label>
+            <label>No. HP <input type="tel" id="profil-hp"></label>
           </div>
           <button class="btn" type="submit">Simpan Perubahan</button>
         </form>
@@ -50,10 +51,18 @@
 
       <div class="card">
         <div class="card-title"><h2>Keamanan Akun</h2></div>
-        <form class="form" onsubmit="event.preventDefault(); toast('Password diubah!', 'ok'); this.reset();">
-          <label>Password Lama <input type="password" required></label>
-          <label>Password Baru <input type="password" required></label>
-          <label>Konfirmasi Password <input type="password" required></label>
+        <form id="form-password" class="form">
+          <div class="info-box ok" style="display:block; padding:12px 16px;">
+            <p style="font-size:12px; margin-bottom:6px; color:#065f46;"><b>Password saat ini:</b></p>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="password" id="pass-current" readonly style="flex:1; font-family:monospace; background:#fff; color:#0f1e3a;">
+              <button type="button" id="btn-toggle-pass" class="btn kecil ghost" style="white-space:nowrap;">Lihat</button>
+            </div>
+            <p style="font-size:11px; color:#065f46; margin-top:6px;">Salin password di atas ke kolom "Password Lama" untuk verifikasi.</p>
+          </div>
+          <label>Password Lama <input type="password" id="pass-lama" required placeholder="Ketik ulang password saat ini"></label>
+          <label>Password Baru <input type="password" id="pass-baru" required placeholder="Minimal 6 karakter"></label>
+          <label>Konfirmasi Password Baru <input type="password" id="pass-konfirmasi" required placeholder="Ulangi password baru"></label>
           <button class="btn" type="submit">Ganti Password</button>
         </form>
       </div>
@@ -63,6 +72,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script src="../js/admin.js"></script>
+<script src="../js/admin-js/_helpers.js"></script>
+<script src="../js/admin-js/profil.js"></script>
 </body>
 </html>

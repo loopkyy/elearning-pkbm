@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timeline & Berita - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/Logo_pkbm.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <a href="dashboard.html" class="brand"><img src="../img/Logo_pkbm.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
     <div class="nav-section">Menu Utama</div>
     <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
     <a href="validasi-nilai.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Validasi Nilai</a>
-    <a href="validasi-skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Validasi SKL</a>
     <a href="timeline.html" class="nav-link aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
     <div class="sidebar-foot">
       <a href="profil.html" class="sidebar-user"><div class="av">K</div><div class="info"><b>Kepala PKBM</b><small>Kepala PKBM</small></div></a>
@@ -31,43 +30,22 @@
 
     <div class="grid grid-3" style="align-items:start">
       <div class="card">
-        <div class="card-title"><h2>Perlu Divalidasi</h2><span class="badge" style="background:#c1272d;color:#fff;padding:2px 8px;border-radius:99px;font-size:11px">2</span></div>
-        <div class="activity">
-          <div class="activity-item"><div class="act-av" style="background:#fde8e8;color:#c1272d">V</div><div class="act-body"><p><b>Nilai Rapor</b></p><small>Paket C Kelas 12</small></div></div>
-          <div class="activity-item"><div class="act-av" style="background:#fde8e8;color:#c1272d">V</div><div class="act-body"><p><b>SKL Paket B 9</b></p><small>20 siswa</small></div></div>
-        </div>
+        <div class="card-title"><h2>Perlu Divalidasi</h2><span class="badge" id="tl-cnt-validasi" style="background:#c1272d;color:#fff;padding:2px 8px;border-radius:99px;font-size:11px">0</span></div>
+        <div class="activity" id="tl-validasi-list"><p class="mut" style="font-size:12px;padding:12px">Memuat...</p></div>
       </div>
 
       <div class="col" style="grid-column:span 1">
         <div class="chip-row" style="margin-bottom:16px">
-          <a class="chip" href="#">Semua</a><a class="chip aktif" href="#">Kelas</a><a class="chip" href="#">Berita</a>
+          <a class="chip aktif" href="#" data-tl-filter="semua">Semua</a>
+          <a class="chip" href="#" data-tl-filter="kelas">Kelas</a>
+          <a class="chip" href="#" data-tl-filter="berita">Berita</a>
         </div>
-
-        <div class="card" style="margin-bottom:16px">
-          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
-            <div class="av" style="width:36px;height:36px;background:var(--pri-2);color:var(--pri)">A</div>
-            <div><b>Admin PKBM</b> mengajukan kelulusan<br><small class="mut">2 hari lalu</small></div>
-          </div>
-          <h3 style="font-size:15px; margin-bottom:8px">Pengajuan Kelulusan Paket C 12</h3>
-          <a class="btn kecil o" href="validasi-skl.html">Validasi</a>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
-            <div class="av" style="width:36px;height:36px;background:var(--pri-2);color:var(--pri)">A</div>
-            <div><b>Admin PKBM</b> menerbitkan berita<br><small class="mut">2 hari lalu</small></div>
-          </div>
-          <h3 style="font-size:15px; margin-bottom:8px">Jadwal UTS 10-14 Nov 2026</h3>
-          <a class="btn kecil ghost" href="#">Unduh PDF</a>
-        </div>
+        <div id="tl-feed"><p class="mut" style="font-size:12px;padding:12px">Memuat...</p></div>
       </div>
 
       <div class="card">
         <div class="card-title"><h2>Berita PKBM</h2></div>
-        <div class="activity">
-          <div class="activity-item"><div class="act-body"><p><b>UTS Ganjil</b></p><small>10 November 2026</small></div></div>
-          <div class="activity-item"><div class="act-body"><p><b>Rapor</b></p><small>20 Desember 2026</small></div></div>
-        </div>
+        <div class="activity" id="tl-berita-list"><p class="mut" style="font-size:12px;padding:12px">Memuat...</p></div>
       </div>
     </div>
   </main>
@@ -75,6 +53,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script src="../js/kepala.js"></script>
+<script src="../js/kepala-js/_helpers.js"></script>
+<script src="../js/kepala-js/timeline.js"></script>
 </body>
 </html>

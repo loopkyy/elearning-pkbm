@@ -223,6 +223,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .grid{display:grid;gap:16px}
 .grid-2{grid-template-columns:repeat(2,1fr)}
 .grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
 .grid-auto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 
 /* ---------- Stat Card ---------- */
@@ -625,8 +626,20 @@ input.error,select.error,textarea.error{
 }
 
 /* =========================================================
-   RESPONSIF
+   RESPONSIF & BACKDROP
    ========================================================= */
+.sidebar-backdrop{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(15,30,58,0.5);
+  backdrop-filter:blur(2px);
+  z-index:89;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s ease;
+}
+.sidebar-backdrop.show{
+  opacity:1;pointer-events:auto;
+}
+
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
   .sidebar{
@@ -635,17 +648,20 @@ input.error,select.error,textarea.error{
     transform:translateX(-100%);
     transition:transform .3s ease;
     box-shadow:var(--sh-lg);
+    z-index:90;
   }
   .sidebar.open{transform:translateX(0)}
   .main{padding:20px 16px}
   .btn-hamburger{display:inline-flex}
   .grid-2,.grid-3{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
   .main-topbar h1{font-size:20px}
 }
 @media(max-width:560px){
   .main-topbar{flex-direction:column;align-items:flex-start;gap:12px}
   .main-topbar .actions{width:100%}
   .main-topbar .actions .btn{flex:1}
+  .grid-4{grid-template-columns:1fr}
   .card{padding:16px}
   .lg{padding:28px 22px}
 }
@@ -976,4 +992,57 @@ body.landing{background:var(--bg);color:var(--t)}
   width:60px;height:60px;border-radius:50%;
   display:grid;place-items:center;
   box-shadow:0 4px 12px rgba(0,0,0,0.5);
+}
+/* =========================================================
+   TAMBAHAN: Validasi Form (Error State)
+   ========================================================= */
+
+.err-msg{
+  color: var(--acc) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  margin-top: 4px;
+  display: block;
+  line-height: 1.3;
+}
+
+input.error, select.error, textarea.error{
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 3px rgba(193, 39, 45, 0.15) !important;
+  background-color: #fef5f5 !important;
+}
+
+input.error:focus, select.error:focus, textarea.error:focus{
+  box-shadow: 0 0 0 3px rgba(193, 39, 45, 0.3) !important;
+}
+
+/* Toast lebih rapi */
+.toast-no{
+  border-left: 4px solid #fff;
+}
+
+/* =========================================================
+   CETAK (rapor) — sembunyikan sidebar, tombol, dan elemen UI
+   ========================================================= */
+.print-only{ display:none; }
+@media print{
+  .sidebar, .main-topbar, .btn-hamburger, .info-box, .form-actions .btn,
+  .toast, .modal-overlay, .no-print{ display:none !important; }
+  .app{ display:block !important; }
+  .main{ margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; }
+  body{ background:#fff !important; }
+  .card{ box-shadow:none !important; border:none !important; }
+  .print-only{ display:block; }
+  .print-only.ttd-grid{
+    display:grid !important;
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    gap:24px !important;
+    margin-top:32px !important;
+    text-align:center !important;
+    break-inside:avoid;
+  }
+  .print-head{ text-align:center; margin-bottom:16px; border-bottom:2px solid #000; padding-bottom:12px; }
+  .print-head img{ height:56px; margin:0 auto; }
+  .print-head h2{ margin:6px 0 0; font-size:18px; }
+  .print-head p{ margin:2px 0; font-size:12px; }
 }

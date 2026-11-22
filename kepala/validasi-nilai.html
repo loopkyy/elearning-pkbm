@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Validasi Nilai Rapor - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/Logo_pkbm.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <a href="dashboard.html" class="brand"><img src="../img/Logo_pkbm.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
     <div class="nav-section">Menu Utama</div>
     <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
     <a href="validasi-nilai.html" class="nav-link aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Validasi Nilai</a>
-    <a href="validasi-skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Validasi SKL</a>
     <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
     <div class="sidebar-foot">
       <a href="profil.html" class="sidebar-user"><div class="av">K</div><div class="info"><b>Kepala PKBM</b><small>Kepala PKBM</small></div></a>
@@ -25,26 +24,73 @@
 
   <main class="main">
     <div class="main-topbar">
-      <div><h1>Validasi Nilai Rapor</h1><p>Tinjau dan setujui pengajuan nilai rapor dari tutor.</p></div>
+      <div><h1>Validasi & Pengesahan Rapor</h1><p>Verifikasi kelengkapan seluruh mata pelajaran sebelum menerbitkan rapor resmi siswa.</p></div>
       <button class="btn-hamburger" id="btn-hamburger"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
     </div>
 
-    <div class="info-box" style="margin-bottom:20px">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-      <div><b>Prosedur:</b> Periksa rata-rata nilai. Jika sudah sesuai, setujui — rapor siswa akan terbit otomatis.</div>
+    <!-- Filter Semester -->
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+        <div>
+          <b style="color:var(--n)">Pilih Semester Akademik:</b>
+          <p class="mut" style="font-size:12px; margin:2px 0 0">Kelengkapan nilai dihitung berdasarkan semester yang dipilih.</p>
+        </div>
+        <select id="select-semester-kepala" style="padding:8px 16px; font-size:13px; font-weight:600; border-radius:8px; border:1px solid var(--b); background:var(--card); color:var(--n)">
+          <!-- Diisi JS -->
+        </select>
+      </div>
     </div>
 
+    <div class="info-box" style="margin-bottom:20px; border-left:4px solid var(--pri)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <div style="font-size:13px; line-height:1.6">
+        <b>Syarat Pengesahan Rapor Resmi:</b> Rapor kelas <u>hanya dapat disahkan</u> apabila <b>seluruh mata pelajaran</b> (10 mapel Paket C / 11 mapel Paket B) telah lengkap dinilai untuk <b>semua siswa aktif</b> di kelas tersebut. Rapor tidak akan diterbitkan secara parsial per mapel.
+      </div>
+    </div>
+
+    <!-- Bagian 1: Status Kelayakan Pengesahan Rapor per Kelas -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">
+        <div>
+          <h2>Status Pengesahan Rapor Kelas</h2>
+          <small class="mut">Wajib memenuhi 100% mapel untuk dapat disahkan oleh Kepala PKBM</small>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="tabel-kelas-rapor">
+          <thead>
+            <tr>
+              <th>Kelas</th>
+              <th class="col-center">Siswa Aktif</th>
+              <th class="col-center">Kelengkapan Mapel</th>
+              <th class="col-center">Rata-rata Kelas</th>
+              <th class="col-center">Status Rapor</th>
+              <th class="col-center">Aksi Pengesahan</th>
+            </tr>
+          </thead>
+          <tbody><!-- Diisi JS --></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bagian 2: Setoran Nilai Masuk per Mata Pelajaran dari Guru -->
     <div class="card">
-      <div class="card-title"><h2>Pengajuan Nilai Rapor</h2><span class="bd warn" id="cnt-val">Menunggu</span></div>
+      <div class="card-title">
+        <div>
+          <h2>Antrean Pengajuan Mapel dari Guru</h2>
+          <small class="mut">Verifikasi nilai per mata pelajaran sebelum diakumulasikan ke rapor kelas</small>
+        </div>
+        <span class="bd warn" id="cnt-val">Menunggu</span>
+      </div>
       <div class="table-wrap">
         <table class="table" id="tabel-val-nilai">
           <thead>
             <tr>
-              <th>Tutor</th><th>Kelas</th><th>Mapel</th><th>Semester</th>
+              <th>Guru</th><th>Kelas</th><th>Mapel</th><th>Semester</th>
               <th class="col-center">Rata-rata</th><th class="col-center">Siswa</th><th class="col-center">Status</th><th class="col-center">Aksi</th>
             </tr>
           </thead>
-          <tbody></tbody>
+          <tbody><!-- Diisi JS --></tbody>
         </table>
       </div>
     </div>
@@ -53,6 +99,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script src="../js/kepala.js"></script>
+<script src="../js/kepala-js/_helpers.js"></script>
+<script src="../js/kepala-js/validasi-nilai.js"></script>
 </body>
 </html>

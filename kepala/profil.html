@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profil Saya - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/Logo_pkbm.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <a href="dashboard.html" class="brand"><img src="../img/Logo_pkbm.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
     <div class="nav-section">Menu Utama</div>
     <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
     <a href="validasi-nilai.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Validasi Nilai</a>
-    <a href="validasi-skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Validasi SKL</a>
     <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
     <div class="sidebar-foot">
       <a href="profil.html" class="sidebar-user aktif"><div class="av">K</div><div class="info"><b>Kepala PKBM</b><small>Kepala PKBM</small></div></a>
@@ -32,14 +31,13 @@
     <div class="grid grid-2" style="align-items:start">
       <div class="card">
         <div class="card-title"><h2>Informasi Pribadi</h2></div>
-        <form class="form" onsubmit="event.preventDefault(); toast('Profil disimpan!', 'ok');">
+        <form class="form" id="form-profil">
           <div class="form-row">
-            <label>Nama Lengkap <input type="text" value="H. Abdul Rahman, S.Pd., M.Pd."></label>
-            <label>NIP <input type="text" value="197505121998031002" readonly></label>
+            <label>Nama Lengkap <input type="text" id="profil-nama" required></label>
+            <label>Email <input type="email" id="profil-email" required></label>
           </div>
           <div class="form-row">
-            <label>Email <input type="email" value="kepala@pkbm.sch.id"></label>
-            <label>No. HP <input type="tel" value="081233334444"></label>
+            <label>No. HP <input type="tel" id="profil-hp" placeholder="08xxxxxxxxxx"></label>
           </div>
           <button class="btn" type="submit">Simpan Perubahan</button>
         </form>
@@ -47,10 +45,19 @@
 
       <div class="card">
         <div class="card-title"><h2>Keamanan Akun</h2></div>
-        <form class="form" onsubmit="event.preventDefault(); toast('Password diubah!', 'ok'); this.reset();">
-          <label>Password Lama <input type="password" required></label>
-          <label>Password Baru <input type="password" required></label>
-          <label>Konfirmasi Password <input type="password" required></label>
+        <form id="form-password" class="form">
+          <div class="info-box ok" style="display:block; padding:12px 16px; margin-bottom:8px">
+            <p style="font-size:12px; margin-bottom:6px; color:#065f46;"><b>Password saat ini:</b></p>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="password" id="pass-current" readonly style="flex:1; font-family:monospace; background:#fff; color:#0f1e3a;">
+              <button type="button" id="btn-toggle-pass" class="btn kecil ghost" style="white-space:nowrap;">Lihat</button>
+            </div>
+            <p style="font-size:11px; color:#065f46; margin-top:6px;">Salin password di atas ke kolom "Password Lama" untuk verifikasi.</p>
+          </div>
+
+          <label>Password Lama <input type="password" id="pass-lama" required placeholder="Ketik ulang password saat ini"></label>
+          <label>Password Baru <input type="password" id="pass-baru" required placeholder="Minimal 6 karakter"></label>
+          <label>Konfirmasi Password Baru <input type="password" id="pass-konfirmasi" required placeholder="Ulangi password baru"></label>
           <button class="btn" type="submit">Ganti Password</button>
         </form>
       </div>
@@ -60,6 +67,7 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script src="../js/kepala.js"></script>
+<script src="../js/kepala-js/_helpers.js"></script>
+<script src="../js/kepala-js/profil.js"></script>
 </body>
 </html>

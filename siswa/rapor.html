@@ -4,24 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rapor Saya - E-Learning PKBM Alimmutamad</title>
-<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="icon" type="image/png" href="../img/Logo_pkbm.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="../img/logo.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
+    <a href="dashboard.html" class="brand"><img src="../img/Logo_pkbm.png" class="brand-logo"><span class="brand-text"><b>PKBM Alimmutamad</b><small>E-Learning</small></span></a>
     <div class="nav-section">Menu Utama</div>
     <a href="dashboard.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Beranda</a>
     <a href="materi.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> Materi</a>
-    <a href="tugas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Tugas <span class="badge">2</span></a>
+    <a href="tugas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Tugas <span class="badge" id="badge-tugas-siswa" style="display:none">0</span></a>
     <a href="ujian.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Ujian</a>
     <a href="absen.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Absen</a>
     <a href="timeline.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Timeline</a>
     <div class="nav-section">Akademik</div>
     <a href="rapor.html" class="nav-link aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg> Rapor</a>
-    <a href="skl.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> SKL</a>
     <div class="sidebar-foot">
       <a href="profil.html" class="sidebar-user"><div class="av">S</div><div class="info"><b>Siti Aisyah</b><small>Siswa</small></div></a>
       <a href="#" data-logout class="nav-link" style="color:#c1272d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Keluar</a>
@@ -30,7 +29,7 @@
 
   <main class="main">
     <div class="main-topbar">
-      <div><h1>Rapor Saya</h1><p>Rapor per semester yang sudah divalidasi.</p></div>
+      <div><h1>Rapor Saya</h1><p>Rapor per semester yang sudah divalidasi oleh Kepala PKBM.</p></div>
       <button class="btn-hamburger" id="btn-hamburger"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
     </div>
 
@@ -40,30 +39,83 @@
     </div>
 
     <div class="card" style="margin-bottom:24px">
-      <div class="card-title">
-        <h2>Semester Ganjil 2026/2027</h2>
-        <span class="bd ok">Tervalidasi</span>
+      <div class="print-only print-head">
+        <img src="../img/Logo_pkbm.png" alt="Logo">
+        <h2>PKBM Alimmutamad</h2>
+        <p style="font-weight:700; font-size:14px; margin-top:4px">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</p>
+        <p id="print-identitas" style="font-size:13px; margin-top:2px"></p>
       </div>
+
+      <div class="card-title" style="flex-wrap:wrap; gap:12px">
+        <div>
+          <h2 id="judul-semester">Rapor Semester</h2>
+          <span class="bd ok" id="badge-rapor">Memuat...</span>
+        </div>
+        <div class="no-print" style="display:flex; align-items:center; gap:8px">
+          <label style="font-size:13px; color:var(--t2); margin:0">Semester:</label>
+          <select id="select-semester" style="padding:6px 12px; font-size:13px; border-radius:8px; border:1px solid var(--b); background:var(--card); color:var(--n)">
+            <option value="Ganjil 2026/2027">Ganjil 2026/2027</option>
+            <option value="Genap 2025/2026">Genap 2025/2026</option>
+            <option value="Ganjil 2025/2026">Ganjil 2025/2026</option>
+          </select>
+        </div>
+      </div>
+
       <div class="table-wrap">
-        <table class="table">
+        <table class="table" id="tabel-rapor">
           <thead><tr><th>Mata Pelajaran</th><th class="col-center">Nilai Akhir</th><th class="col-center">Predikat</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Matematika</strong></td><td class="col-center"><strong style="color:var(--pri);font-size:15px">84</strong></td><td class="col-center"><span class="bd ok">B</span></td></tr>
-            <tr><td><strong>Bahasa Indonesia</strong></td><td class="col-center"><strong style="color:var(--pri);font-size:15px">86</strong></td><td class="col-center"><span class="bd ok">B</span></td></tr>
-            <tr><td><strong>PAI</strong></td><td class="col-center"><strong style="color:var(--pri);font-size:15px">91</strong></td><td class="col-center"><span class="bd ok">A</span></td></tr>
-          </tbody>
+          <tbody><tr><td colspan="3" class="col-center mut">Memuat data...</td></tr></tbody>
         </table>
       </div>
-      <div class="form-actions" style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; border-top:1px solid var(--b); padding-top:16px">
-        <span class="mut">Rata-rata semester: <b style="color:var(--pri)">83</b></span>
-        <a class="btn kecil ghost" href="#">Cetak Rapor</a>
+
+      <!-- Rekap Kehadiran Semester -->
+      <div style="margin-top:20px; padding:16px; background:var(--bg); border:1px solid var(--b); border-radius:10px">
+        <b style="font-size:13px; color:var(--n); display:block; margin-bottom:8px">Rekapitulasi Kehadiran Peserta Didik:</b>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:13px" id="rekap-absen-rapor">
+          <span>Hadir: <b style="color:var(--ok)" id="absen-hadir">0</b> sesi</span>
+          <span>Sakit: <b style="color:var(--info)" id="absen-sakit">0</b> sesi</span>
+          <span>Izin: <b style="color:var(--warn)" id="absen-izin">0</b> sesi</span>
+          <span>Alpa: <b style="color:var(--no)" id="absen-alpa">0</b> sesi</span>
+        </div>
+      </div>
+
+      <!-- Catatan Perkembangan -->
+      <div style="margin-top:16px; padding:16px; background:var(--bg); border:1px solid var(--b); border-radius:10px">
+        <b style="font-size:13px; color:var(--n); display:block; margin-bottom:4px">Catatan Perkembangan Peserta Didik:</b>
+        <p style="font-size:13px; color:var(--t); line-height:1.6; margin:0" id="catatan-rapor">
+          Memuat catatan perkembangan...
+        </p>
+      </div>
+
+      <div class="form-actions" style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; border-top:1px solid var(--b); padding-top:16px">
+        <span class="mut">Rata-rata semester: <b style="color:var(--pri); font-size:16px" id="rata-rapor">-</b></span>
+        <button class="btn kecil" type="button" id="btn-cetak-rapor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Cetak Rapor Resmi
+        </button>
+      </div>
+
+      <!-- Tanda Tangan Cetak -->
+      <div class="print-only ttd-grid" style="margin-top:40px; display:grid; grid-template-columns:1fr 1fr; text-align:center; font-size:12px; gap:20px">
+        <div>
+          <p>Orang Tua / Wali Siswa</p>
+          <div style="height:60px"></div>
+          <p>.......................................</p>
+        </div>
+        <div>
+          <p>Kepala PKBM Alimmutamad</p>
+          <div style="height:60px"></div>
+          <p><b id="nama-kepala-rapor">-</b></p>
+        </div>
       </div>
     </div>
   </main>
 </div>
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
-<script src="../js/siswa.js"></script>
+<script src="../js/siswa-js/_helpers.js"></script>
+<script src="../js/siswa-js/rapor.js"></script>
 </body>
 </html>
