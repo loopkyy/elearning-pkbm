@@ -1,0 +1,116 @@
+﻿/* ==========================================================================
+   BASE STYLESHEET — E-Learning PKBM Alimmutamad
+   Berisi variabel desain (design tokens), reset CSS, tipografi dasar,
+   aksesibilitas fokus, scrollbar kustom, dan preferensi reduced-motion.
+   ========================================================================== */
+
+/* ---------- Variabel Desain (:root) ----------
+   Menyimpan palet warna tema (biru toga & merah logo), warna status,
+   bayangan (shadow), radius sudut, durasi transisi, dan lebar sidebar. */
+/* komentar: selector :root */
+:root {
+  /* Warna Utama (Biru Toga) */
+  --pri: #2b5d9e;
+  --pri-d: #1e4275;
+  --pri-l: #4a7fc1;
+  --pri-2: #e8f0fa;
+
+  /* Warna Aksen (Merah Logo) */
+  --acc: #c1272d;
+  --acc-l: #e63946;
+  --acc-2: #fde8e8;
+
+  /* Warna Netral, Teks, Border, dan Latar */
+  --n: #0f1e3a;          /* Navy untuk judul */
+  --t: #475569;          /* Teks utama */
+  --t2: #94a3b8;         /* Teks sekunder / muted */
+  --b: #e2e8f0;          /* Warna border */
+  --bg: #f8fafc;         /* Latar belakang halaman */
+  --card: #ffffff;       /* Latar belakang kartu */
+
+  /* Warna Status (Sukses, Peringatan, Error, Info) */
+  --ok: #10b981;
+  --ok-2: #d1fae5;
+  --warn: #f59e0b;
+  --warn-2: #fef3c7;
+  --no: #c1272d;
+  --no-2: #fde8e8;
+  --info: #2b5d9e;
+  --info-2: #e8f0fa;
+
+  /* Bayangan (Box Shadow) */
+  --sh-sm: 0 1px 2px #0f1e3a0d;
+  --sh: 0 4px 12px #0f1e3a0f;
+  --sh-lg: 0 12px 32px #0f1e3a1a;
+
+  /* Radius Sudut (Border Radius) */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  /* Transisi & Dimensi Layout */
+  --tr: .2s ease;
+  --sidebar-w: 260px;
+}
+
+/* ---------- Reset & Tipografi Dasar ----------
+   Menyeragamkan box-sizing, margin/padding bawaan browser,
+   scroll halus, font utama (Inter), dan rendering elemen dasar. */
+/* komentar: selector *, *::before, *::after */
+*, *::before, *::after { box-sizing: border-box; }
+/* komentar: selector * */
+* { margin: 0; padding: 0; }
+/* komentar: selector html */
+html { scroll-behavior: smooth; }
+/* komentar: selector body */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--t);
+  line-height: 1.55;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+/* komentar: selector img */
+img { max-width: 100%; display: block; }
+/* komentar: selector a */
+a { color: inherit; text-decoration: none; }
+/* komentar: selector button */
+button { font: inherit; }
+
+/* ---------- Aksesibilitas Fokus Keyboard ----------
+   Memberikan outline yang jelas saat pengguna bernavigasi menggunakan Tab. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+/* komentar: selector textarea:focus-visible */
+textarea:focus-visible {
+  outline: 3px solid var(--pri-l);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Scrollbar Kustom ----------
+   Memperhalus tampilan scrollbar pada browser berbasis WebKit. */
+/* komentar: selector ::-webkit-scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+/* komentar: selector ::-webkit-scrollbar-track */
+::-webkit-scrollbar-track { background: transparent; }
+/* komentar: selector ::-webkit-scrollbar-thumb */
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+/* komentar: selector ::-webkit-scrollbar-thumb:hover */
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ---------- Preferensi Gerakan Minimal ----------
+   Menonaktifkan animasi dan transisi jika pengguna mengaktifkan reduced motion di OS. */
+/* komentar: selector @media (prefers-reduced-motion: reduce) */
+@media (prefers-reduced-motion: reduce) {
+/* komentar: selector *, *::before, *::after */
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

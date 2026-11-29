@@ -1,11 +1,9 @@
-/* =========================================================
-   siswa-js/materi.js — Logic halaman materi siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#list-materi-siswa').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
 
+/* komentar: fungsi updateProgressBar */
   function updateProgressBar(semuaMateri) {
     const total = semuaMateri.length;
     if(total === 0){
@@ -20,6 +18,7 @@ $(function(){
     $('#bar-progres-materi').css('width', persen + '%');
   }
 
+/* komentar: fungsi renderMateriSiswa */
   function renderMateriSiswa(filterTipe = 'semua') {
     const $container = $('#list-materi-siswa');
     if(!$container.length) return;
@@ -110,7 +109,7 @@ $(function(){
     renderMateriSiswa($(this).data('filter'));
   });
 
-  // Toggle Selesai Dipelajari
+  // tandai materi selesai atau belum. progres disimpan per siswa di materiProgress
   $(document).on('click', '.btn-toggle-selesai', function(e){
     e.preventDefault();
     const materiId = $(this).data('id');
@@ -135,12 +134,12 @@ $(function(){
     renderMateriSiswa(filterAktif);
   });
 
-  // Modal Diskusi Tanya Jawab
   $(document).on('click', '.btn-buka-diskusi', function(e){
     e.preventDefault();
     const materiId = $(this).data('id');
     const judul = $(this).data('judul');
 
+/* komentar: fungsi renderIsiDiskusi */
     function renderIsiDiskusi(){
       const list = DB.diskusiMateri().filter(d => d.materiId === materiId);
       let html = '';
@@ -243,7 +242,7 @@ $(function(){
       renderMateriSiswa(filterAktif);
     });
 
-    // Like Komentar Diskusi
+    // like disimpan sebagai array id user, klik lagi berarti batal like
     $modal.on('click', '.btn-like-diskusi', function(e){
       e.preventDefault();
       const id = $(this).data('id');
@@ -261,7 +260,6 @@ $(function(){
       $('#thread-diskusi').html(renderIsiDiskusi());
     });
 
-    // Edit Komentar Diskusi
     $modal.on('click', '.btn-edit-diskusi', function(e){
       e.preventDefault();
       const id = $(this).data('id');
@@ -299,7 +297,6 @@ $(function(){
       $('#thread-diskusi').html(renderIsiDiskusi());
     });
 
-    // Hapus Komentar Diskusi
     $modal.on('click', '.btn-hapus-diskusi', function(e){
       e.preventDefault();
       const id = $(this).data('id');

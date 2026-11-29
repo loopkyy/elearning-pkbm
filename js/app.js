@@ -1,22 +1,10 @@
-/**
- * @file app.js
- * @description Pusat utilitas aplikasi: fungsi UI (sidebar, toast, konfirmasi),
- *              manajemen sesi (login/logout), pengecekan hak akses,
- *              validasi form, serta helper untuk export CSV/PDF.
- *              Semua ditulis dengan plain JavaScript + jQuery, tanpa framework.
- * @author  Rizky Riaadha Rismandana
- * @created 2026-11-20
- * @license MIT
- */
-
+﻿// app.js: fungsi umum yang dipakai semua halaman (sesi login, toast, modal, validasi, export)
 $(function(){
-  // ---------------------------------------------------------------------
-  // 1. Sidebar toggle & backdrop (mobile friendly)
-  // ---------------------------------------------------------------------
   if(!$('.sidebar-backdrop').length){
     $('body').append('<div class="sidebar-backdrop"></div>');
   }
 
+  // sidebar versi HP: tombol hamburger buka/tutup, klik area gelap buat nutup
   $(document).on('click', '#btn-hamburger', function(){
     $('.sidebar').toggleClass('open');
     $('.sidebar-backdrop').toggleClass('show', $('.sidebar').hasClass('open'));
@@ -27,9 +15,7 @@ $(function(){
     $('.sidebar-backdrop').removeClass('show');
   });
 
-  // ---------------------------------------------------------------------
-  // 2. Toast utility (info / success / warn / error)
-  // ---------------------------------------------------------------------
+  // notifikasi kecil. type: info, ok, warn, no
   window.toast = function(msg, type){
     type = type || 'info';
     const $t = $('<div class="toast"></div>').addClass('toast-' + type).text(msg).appendTo('body');
@@ -37,9 +23,7 @@ $(function(){
     setTimeout(() =>{ $t.removeClass('show'); setTimeout(() => $t.remove(), 300); }, 2800);
   };
 
-  // ---------------------------------------------------------------------
-  // 3. Confirmation modal (re‑usable for destructive actions)
-  // ---------------------------------------------------------------------
+  // popup konfirmasi buat aksi yang susah dibalikin (hapus dll). onYes jalan kalau user klik Ya
   window.konfirmasi = function(pesan, onYes){
     const $m = $(`
       <div class="modal-overlay">
@@ -61,16 +45,11 @@ $(function(){
     });
   };
 
-  // ---------------------------------------------------------------------
-  // 4. Simulated "open file" button – demo only (no real filesystem access)
-  // ---------------------------------------------------------------------
   $(document).on('click', '[data-toast-file]', function(){
     toast('Buka file: ' + $(this).attr('data-toast-file'), 'info');
   });
 
-  // ---------------------------------------------------------------------
-  // 5. Session handling (login / logout)
-  // ---------------------------------------------------------------------
+  // sesi login disimpan di localStorage dengan key pkbm_user
   window.getUser = () => LS.get('user', null);
   window.setUser = u => LS.set('user', u);
 
@@ -80,16 +59,14 @@ $(function(){
     window.location.replace(inSubfolder ? '../index.html' : 'index.html');
   };
 
-  // ---------------------------------------------------------------------
-  // 6. Role‑based access guard – redirects to login if not authorized
-  // ---------------------------------------------------------------------
+  // dipanggil di awal tiap halaman: cek sudah login, akun masih aktif, dan role cocok sama halamannya
   window.requireLogin = function(role){
     const u = getUser();
     if(!u){
       window.location.replace('../index.html');
       return null;
     }
-    // Account may have been deactivated after login – force logout
+    // dicek ulang ke data users, siapa tau akun dinonaktifkan admin pas user masih login
     const akun = DB.users().find(x => x.id === u.id);
     if(!akun || akun.status === 'nonaktif' || akun.status === 'pending'){
       localStorage.removeItem('pkbm_user');
@@ -110,9 +87,6 @@ $(function(){
     return u;
   };
 
-  // ---------------------------------------------------------------------
-  // 7. Populate sidebar with logged‑in user info
-  // ---------------------------------------------------------------------
   window.pasangUser = function(){
     const u = getUser();
     if(!u) return;
@@ -127,9 +101,6 @@ $(function(){
     konfirmasi('Yakin ingin keluar?', () => logout());
   });
 
-  // ---------------------------------------------------------------------
-  // 8. Date helpers (Indonesian locale)
-  // ---------------------------------------------------------------------
   window.tglID = function(iso){
     if(!iso) return '-';
     const monthNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -138,6 +109,7 @@ $(function(){
     return `${String(d.getDate()).padStart(2,'0')} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
   };
 
+  // toISOString pakai UTC, jadi digeser dulu sesuai zona waktu biar tanggalnya ga mundur sehari
   window.tglLokal = function(){
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -150,14 +122,34 @@ $(function(){
     return d.toISOString().slice(0,16);
   };
 
-  // ---------------------------------------------------------------------
-  // 9. Nilai akhir calculation (30% tugas, 30% UTS, 40% UAS)
-  // ---------------------------------------------------------------------
+  // bobot nilai akhir: tugas 30%, UTS 30%, UAS 40%
   window.nilaiAkhir = (t,u,a) => Math.round((Number(t)*0.3)+(Number(u)*0.3)+(Number(a)*0.4));
 
-  // ---------------------------------------------------------------------
-  // 10. Centralised form validation (used by admin & guru modules)
-  // ---------------------------------------------------------------------
+  // rekap nilai satu siswa untuk satu mapel: rata-rata tugas, UTS, UAS, lalu digabung lewat nilaiAkhir. yang belum ada nilainya dianggap 0. guruId boleh dikosongin
+  window.hitungNilaiSiswa = function(siswaId, kelas, mapel, guruId){
+    const rata = arr => arr.length ? Math.round(arr.reduce((a,b) => a + b, 0) / arr.length) : 0;
+    const cocok = x => x.kelas === kelas && x.mapel === mapel && (!guruId || x.guruId === guruId);
+
+    const idTugas = DB.tugas().filter(cocok).map(t => t.id);
+    const nilaiTugas = DB.jawaban()
+      .filter(j => j.siswaId === siswaId && idTugas.includes(j.tugasId) && j.nilai != null)
+      .map(j => Number(j.nilai));
+
+    const ujianMapel = DB.ujian().filter(cocok);
+    const nilaiUjian = jenis => {
+      const ids = ujianMapel.filter(u => u.jenis === jenis).map(u => u.id);
+      return DB.jawabanUjian()
+        .filter(j => j.siswaId === siswaId && ids.includes(j.ujianId) && j.nilai != null)
+        .map(j => Number(j.nilai));
+    };
+
+    const tugas = rata(nilaiTugas);
+    const uts = rata(nilaiUjian('UTS'));
+    const uas = rata(nilaiUjian('UAS'));
+    return { tugas, uts, uas, akhir: window.nilaiAkhir(tugas, uts, uas) };
+  };
+
+  // validasi form buat admin dan guru. tiap field punya selector, label, dan type (nisn, phone, email, dll). yang salah dikasih class error + pesan di bawahnya
   window.validasiForm = function(fields){
     let valid = true;
     fields.forEach(f => {
@@ -199,9 +191,7 @@ $(function(){
     return valid;
   };
 
-  // ---------------------------------------------------------------------
-  // 11. Utility: random password generator (8‑char, alphanumeric, no ambiguous chars)
-  // ---------------------------------------------------------------------
+  // huruf/angka yang mirip (0, o, 1, l) sengaja ga dipakai biar gampang dibaca
   window.generatePassword = function(){
     const chars = 'abcdefghijkmnpqrstuvwxyz23456789';
     let pwd = '';
@@ -211,26 +201,20 @@ $(function(){
     return pwd;
   };
 
-  // ---------------------------------------------------------------------
-  // 12. HTML escape – prevent XSS when rendering user‑generated content
-  // ---------------------------------------------------------------------
+  // escape HTML. selalu dipakai kalau nampilin teks dari user (nama, jawaban, komentar) biar ga kena XSS
   window.esc = function(v){
     return String(v == null ? '' : v)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   };
 
-  // ---------------------------------------------------------------------
-  // 13. Clamp numeric value to 0‑100 range (used for grades)
-  // ---------------------------------------------------------------------
+  // nilai dipaksa 0-100 dan dibulatkan. kalau kosong atau bukan angka hasilnya null
   window.clampNilai = function(v){
     if(v === '' || v == null || isNaN(Number(v))) return null;
     return Math.min(100, Math.max(0, Math.round(Number(v))));
   };
 
-  // ---------------------------------------------------------------------
-  // 14. CSV download helper (adds BOM for correct UTF‑8 handling in Excel)
-  // ---------------------------------------------------------------------
+  // ada BOM (\uFEFF) di depan biar Excel bisa baca huruf UTF-8 dengan bener
   window.unduhCSV = function(namaFile, rows){
     const csv = rows.map(r => r.map(c => {
       const t = String(c == null ? '' : c).replace(/"/g,'""');
@@ -244,9 +228,7 @@ $(function(){
     setTimeout(() => URL.revokeObjectURL(a.href), 500);
   };
 
-  // ---------------------------------------------------------------------
-  // 15. PDF generation (simple PDF with title, subject, footer)
-  // ---------------------------------------------------------------------
+  // bikin PDF sederhana secara manual tanpa library, isinya cuma teks (karakter non-ASCII dibuang)
   window.createValidPdfBlob = function(judul, mapel, extraInfo){
     const clean = str => String(str || '').replace(/[^\x20-\x7E]/g,' ');
     const j = clean(judul).slice(0,50);
@@ -279,9 +261,7 @@ $(function(){
     if(needRevoke) setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  // ---------------------------------------------------------------------
-  // 16. Auto‑close expired attendance sessions & mark absent students as "Alpa"
-  // ---------------------------------------------------------------------
+  // sesi absen yang jam tutupnya lewat ditutup otomatis, siswa yang belum absen dicatat Alpa. dipanggil tiap halaman dibuka karena belum ada server yang ngatur waktu
   window.autoTutupSesiKadaluarsa = function(){
     const sessions = DB.sesiAbsen();
     const now = getWaktuLokal();
@@ -290,7 +270,8 @@ $(function(){
     const users = DB.users();
     sessions.forEach(s => {
       if(s.status !== 'aktif' || !s.jamTutup) return;
-      if(now <= `${s.tanggal}T${s.jamTutup}`) return; // belum lewat batas
+      // format YYYY-MM-DDTHH:mm bisa dibandingin langsung sebagai string
+      if(now <= `${s.tanggal}T${s.jamTutup}`) return;
       users.filter(u => u.role === 'siswa' && u.kelas === s.kelas && u.status === 'aktif')
         .forEach(u => {
           if(!attendance.find(a => a.sesiId === s.id && a.siswaId === u.id)){
@@ -314,9 +295,6 @@ $(function(){
     }
   };
 
-  // ---------------------------------------------------------------------
-  // 17. Initialise UI on page load
-  // ---------------------------------------------------------------------
   autoTutupSesiKadaluarsa();
   pasangUser();
 });

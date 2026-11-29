@@ -1,14 +1,11 @@
-/* =========================================================
-   kepala-js/timeline.js — Logic halaman timeline kepala
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tl-feed').length) return;
   const user = requireLogin('kepala');
   if(!user) return;
 
   let filterAktif = 'semua';
 
-  // ===== 1. PERLU DIVALIDASI =====
+/* komentar: fungsi renderPerluValidasi */
   function renderPerluValidasi(){
     const $list = $('#tl-validasi-list');
     const $cnt  = $('#tl-cnt-validasi');
@@ -41,7 +38,7 @@ $(function(){
     });
   }
 
-  // ===== 2. FEED =====
+/* komentar: fungsi renderFeed */
   function renderFeed(){
     const $feed = $('#tl-feed');
     if(!$feed.length) return;
@@ -111,7 +108,7 @@ $(function(){
     });
   }
 
-  // ===== 3. BERITA PKBM =====
+/* komentar: fungsi renderBeritaList */
   function renderBeritaList(){
     const $list = $('#tl-berita-list');
     if(!$list.length) return;
@@ -138,7 +135,6 @@ $(function(){
     });
   }
 
-  // ===== 4. FILTER CHIP =====
   $(document).on('click', '[data-tl-filter]', function(e){
     e.preventDefault();
     $('[data-tl-filter]').removeClass('aktif');
@@ -147,7 +143,6 @@ $(function(){
     renderFeed();
   });
 
-  // ===== 5. BACA BERITA =====
   $(document).on('click', '[data-berita-id]', function(e){
     e.preventDefault();
     const id = $(this).data('berita-id');
@@ -169,7 +164,6 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== INIT =====
   renderPerluValidasi();
   renderFeed();
   renderBeritaList();

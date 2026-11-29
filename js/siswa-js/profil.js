@@ -1,7 +1,4 @@
-/* =========================================================
-   siswa-js/profil.js — Logic halaman profil siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-profil').length) return;
   const user = requireLogin('siswa');
   if(!user) return;

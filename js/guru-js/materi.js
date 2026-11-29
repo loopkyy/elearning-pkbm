@@ -1,7 +1,4 @@
-/* =========================================================
-   guru-js/materi.js — Logic halaman upload materi
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-upload-materi').length) return;
   const user = requireLogin('guru');
   if(!user) return;
@@ -16,6 +13,7 @@ $(function(){
     }
   });
 
+/* komentar: fungsi renderTabelMateri */
   function renderTabelMateri(){
     const $tb = $('#tabel-materi');
     if(!$tb.length) return;
@@ -50,12 +48,12 @@ $(function(){
   }
   renderTabelMateri();
 
-  // Modal Diskusi Guru
   $(document).on('click', '.btn-buka-diskusi-guru', function(e){
     e.preventDefault();
     const materiId = $(this).data('id');
     const judul = $(this).data('judul');
 
+/* komentar: fungsi renderIsiDiskusi */
     function renderIsiDiskusi(){
       const list = DB.diskusiMateri().filter(d => d.materiId === materiId);
       let html = '';
@@ -156,7 +154,6 @@ $(function(){
       renderTabelMateri();
     });
 
-    // Like Komentar Guru
     $modal.on('click', '.btn-like-diskusi-guru', function(e){
       e.preventDefault();
       const id = $(this).data('id');
@@ -174,7 +171,6 @@ $(function(){
       $('#thread-diskusi-guru').html(renderIsiDiskusi());
     });
 
-    // Edit Komentar Guru
     $modal.on('click', '.btn-edit-diskusi-guru', function(e){
       e.preventDefault();
       const id = $(this).data('id');
@@ -212,7 +208,6 @@ $(function(){
       $('#thread-diskusi-guru').html(renderIsiDiskusi());
     });
 
-    // Hapus Komentar (Guru dapat memoderasi komentar)
     $modal.on('click', '.btn-hapus-diskusi-guru', function(e){
       e.preventDefault();
       const id = $(this).data('id');
@@ -226,6 +221,7 @@ $(function(){
     });
   });
 
+  // materi bisa berupa file atau link (video, dll)
   $(document).on('submit', '#form-upload-materi', function(e){
     e.preventDefault();
     const judul = $('#materi-judul').val().trim();

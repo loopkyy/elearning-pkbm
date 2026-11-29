@@ -1,9 +1,4 @@
-/* =========================================================
-   guru-js/_helpers.js — Helper khusus halaman guru
-   Wajib di-load di semua halaman guru, SEBELUM file halaman.
-   ========================================================= */
-
-// ===== ISI DROPDOWN KELAS & MAPEL (berdasarkan user.mengajar) =====
+﻿// dropdown kelas diisi dari daftar mengajar guru yang login, pilihan mapel mengikuti kelas yang dipilih
 window.isiDropdownMengajar = function(targetKelas, targetMapel){
   const $kelas = $(targetKelas);
   const $mapel = $(targetMapel);
@@ -26,7 +21,7 @@ window.isiDropdownMengajar = function(targetKelas, targetMapel){
   });
 };
 
-// ===== GENERATE KODE 6 DIGIT =====
+// kode 6 karakter, huruf yang mirip angka (O, I) tidak dipakai
 window.getKodeAcak = function(){
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let k = '';

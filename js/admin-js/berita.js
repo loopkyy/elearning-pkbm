@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/berita.js — Logic halaman berita admin
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#list-berita').length && !$('#form-berita').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi renderBerita */
   function renderBerita(){
     const $list = $('#list-berita');
     if(!$list.length) return;

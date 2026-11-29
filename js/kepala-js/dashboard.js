@@ -1,14 +1,10 @@
-/* =========================================================
-   kepala-js/dashboard.js — Logic halaman dashboard kepala
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#stat-siswa-aktif').length) return;
   const user = requireLogin('kepala');
   if(!user) return;
 
   const users = DB.users();
 
-  // ===== STATISTIK =====
   const siswaAktif = users.filter(u => u.role === 'siswa' && u.status === 'aktif').length;
   const guru = users.filter(u => u.role === 'guru').length;
   const validasiMenunggu = DB.validasi().filter(v => v.status === 'menunggu').length;
@@ -23,7 +19,6 @@ $(function(){
   $('#stat-rata-nilai').text(rataNilai);
   $('#stat-menunggu-validasi').text(validasiMenunggu);
 
-  // ===== PERLU DIVALIDASI =====
   const $perlu = $('#perlu-validasi-kepala');
   if($perlu.length){
     const validasi = DB.validasi().filter(v => v.status === 'menunggu');
@@ -54,7 +49,6 @@ $(function(){
     }
   }
 
-  // ===== KEHADIRAN PAKET =====
   const $kehadiran = $('#kehadiran-paket-container');
   if($kehadiran.length){
     $kehadiran.empty();
@@ -82,7 +76,6 @@ $(function(){
     });
   }
 
-  // ===== NILAI PER MAPEL =====
   const $nilai = $('#nilai-mapel-container');
   if($nilai.length){
     $nilai.empty();

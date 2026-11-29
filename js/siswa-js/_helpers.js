@@ -1,9 +1,4 @@
-/* =========================================================
-   siswa-js/_helpers.js — Helper khusus halaman siswa
-   Wajib di-load di semua halaman siswa, SEBELUM file halaman.
-   ========================================================= */
-
-// ===== UPDATE BADGE TUGAS DI SIDEBAR =====
+﻿// angka di menu Tugas = tugas aktif yang belum lewat deadline dan belum dikumpulkan siswa
 window.updateBadgeTugas = function(){
   const $badge = $('#badge-tugas-siswa');
   if(!$badge.length) return;
@@ -27,7 +22,6 @@ window.updateBadgeTugas = function(){
   }
 };
 
-// ===== MODAL PREVIEW (PDF / Video) =====
 window.bukaPreview = function(judul, kontenHTML){
   $('.modal-preview').remove();
   const $modal = $(`

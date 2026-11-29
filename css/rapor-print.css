@@ -1,0 +1,70 @@
+﻿/* ==========================================================================
+   RAPOR PRINT STYLESHEET — E-Learning PKBM Alimmutamad
+   Digunakan oleh halaman siswa/rapor.html.
+   Mengatur elemen khusus cetak (.print-only) dan menyembunyikan elemen UI
+   (sidebar, topbar, tombol) saat pengguna mencetak atau menyimpan PDF rapor.
+   ========================================================================== */
+
+/* Elemen kop surat dan tanda tangan disembunyikan saat tampilan layar biasa */
+/* komentar: selector .print-only */
+.print-only { display: none; }
+
+/* ---------- Aturan Mode Cetak (@media print) ---------- */
+/* komentar: selector @media print */
+@media print {
+  /* Sembunyikan navigasi, tombol aksi, dan notifikasi saat dicetak */
+  .sidebar,
+  .main-topbar,
+  .btn-hamburger,
+  .info-box,
+  .form-actions .btn,
+  .toast,
+  .modal-overlay,
+/* komentar: selector .no-print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Gunakan lebar penuh kertas untuk konten rapor */
+/* komentar: selector .app */
+  .app { display: block !important; }
+/* komentar: selector .main */
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+/* komentar: selector body */
+  body { background: #fff !important; }
+/* komentar: selector .card */
+  .card { box-shadow: none !important; border: none !important; }
+
+  /* Tampilkan kop surat & blok tanda tangan 2 kolom */
+/* komentar: selector .print-only */
+  .print-only { display: block; }
+/* komentar: selector .print-only.ttd-grid */
+  .print-only.ttd-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    margin-top: 32px !important;
+    text-align: center !important;
+    break-inside: avoid;
+  }
+
+  /* Tata letak kop surat rapor */
+/* komentar: selector .print-head */
+  .print-head {
+    text-align: center;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 12px;
+  }
+/* komentar: selector .print-head img */
+  .print-head img { height: 56px; margin: 0 auto; }
+/* komentar: selector .print-head h2 */
+  .print-head h2 { margin: 6px 0 0; font-size: 18px; }
+/* komentar: selector .print-head p */
+  .print-head p { margin: 2px 0; font-size: 12px; }
+}

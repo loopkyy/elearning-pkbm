@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/data-siswa.js — Logic halaman data siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-siswa').length && !$('#form-tambah-siswa').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi renderTabelSiswa */
   function renderTabelSiswa(){
     const $tbody = $('#tabel-siswa');
     if(!$tbody.length) return;
@@ -53,11 +51,11 @@ $(function(){
   }
   renderTabelSiswa();
 
-  // ===== TAMBAH SISWA =====
   $(document).on('click', '#btn-acak-pass-siswa', function(){
     $('#siswa-password').val(generatePassword());
   });
 
+  // isian dicek lewat validasiForm sebelum disimpan
   $(document).on('submit', '#form-tambah-siswa', function(e){
     e.preventDefault();
 
@@ -114,7 +112,6 @@ $(function(){
     renderTabelSiswa();
   });
 
-  // ===== EDIT SISWA =====
   $(document).on('click', '.btn-edit-siswa', function(){
     const id = $(this).data('id');
     const users = DB.users();
@@ -182,7 +179,6 @@ $(function(){
     });
   });
 
-  // ===== AKTIFKAN AKUN SISWA =====
   $(document).on('click', '.btn-aktifkan', function(){
     const id = $(this).data('id');
     konfirmasi('Aktifkan akun siswa ini?', () => {
@@ -198,7 +194,7 @@ $(function(){
     });
   });
 
-  // ===== NONAKTIFKAN =====
+  // akun nonaktif ga bisa login, dan kalau lagi login bakal dikeluarkan oleh requireLogin
   $(document).on('click', '.btn-nonaktifkan', function(){
     const id = $(this).data('id');
     konfirmasi('Nonaktifkan akun siswa ini? Siswa tidak bisa login sampai diaktifkan lagi.', () => {
@@ -213,7 +209,7 @@ $(function(){
     });
   });
 
-  // ===== RESET PASSWORD =====
+  // password diganti dengan yang acak baru (generatePassword)
   $(document).on('click', '.btn-reset-pass', function(){
     const id = $(this).data('id');
     const siswa = DB.users().find(u => u.id === id);
@@ -240,7 +236,7 @@ $(function(){
     });
   });
 
-  // ===== HAPUS (beserta data turunannya) =====
+  // hapus siswa sekalian data turunannya (jawaban, absensi, nilai) biar ga ada data yatim
   $(document).on('click', '.btn-hapus', function(){
     const id = $(this).data('id');
     const target = DB.users().find(u => u.id === id);
@@ -257,7 +253,6 @@ $(function(){
     });
   });
 
-  // ===== CARI =====
   $(document).on('input', '#search-input', function(){
     const q = $(this).val().toLowerCase();
     $('#tabel-siswa tr').each(function(){

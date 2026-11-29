@@ -1,7 +1,4 @@
-/* =========================================================
-   guru-js/profil.js — Logic halaman profil guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#profil-nama').length) return;
   const user = requireLogin('guru');
   if(!user) return;

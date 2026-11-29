@@ -1,0 +1,390 @@
+﻿/* ==========================================================================
+   LANDING STYLESHEET — E-Learning PKBM Alimmutamad
+   Digunakan oleh halaman landing-siswa.html.
+   Berisi navigasi atas, hero section, statistik, bagian fitur, langkah
+   pendaftaran, akordeon FAQ, banner CTA, footer, dan aturan responsifnya.
+   ========================================================================== */
+
+/* komentar: selector body.landing */
+body.landing { background: var(--bg); color: var(--t); }
+
+/* ---------- Navigasi Landing Page ----------
+   Header sticky dengan logo PKBM dan tautan navigasi cepat. */
+/* komentar: selector .landing-nav */
+.landing-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--b);
+}
+/* komentar: selector .landing-brand */
+.landing-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--n);
+}
+/* komentar: selector .brand-logo-sm */
+.brand-logo-sm {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 10px;
+  padding: 3px;
+  object-fit: contain;
+  box-shadow: 0 2px 8px #0f1e3a1a;
+  border: 1px solid var(--b);
+}
+/* komentar: selector .landing-brand b */
+.landing-brand b { font-size: 14px; display: block; line-height: 1.2; }
+/* komentar: selector .landing-brand small */
+.landing-brand small { font-size: 11px; color: var(--t2); }
+
+/* komentar: selector .landing-nav-links */
+.landing-nav-links { display: flex; align-items: center; gap: 24px; }
+/* komentar: selector .landing-nav-links a:not(.btn) */
+.landing-nav-links a:not(.btn) {
+  color: var(--t);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--tr);
+}
+/* komentar: selector .landing-nav-links a:not(.btn):hover */
+.landing-nav-links a:not(.btn):hover { color: var(--pri); }
+
+/* ---------- Hero Section ----------
+   Bagian pembuka halaman dengan judul besar, tombol aksi, dan ringkasan statistik. */
+/* komentar: selector .hero */
+.hero {
+  padding: 80px 32px 60px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+/* komentar: selector .hero-badge */
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: var(--pri-2);
+  color: var(--pri-d);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+/* komentar: selector .hero h1 */
+.hero h1 {
+  font-size: 56px;
+  line-height: 1.1;
+  color: var(--n);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin-bottom: 20px;
+}
+/* komentar: selector .hero .grad */
+.hero .grad {
+  color: var(--pri);
+  -webkit-text-fill-color: var(--pri);
+}
+/* komentar: selector .hero-sub */
+.hero-sub {
+  font-size: 18px;
+  color: var(--t);
+  max-width: 640px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+/* komentar: selector .hero-actions */
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+/* komentar: selector .btn.besar */
+.btn.besar { padding: 14px 28px; font-size: 15px; border-radius: 12px; }
+
+/* komentar: selector .hero-stats */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 36px;
+  border-top: 1px solid var(--b);
+}
+/* komentar: selector .hero-stats > div */
+.hero-stats > div { text-align: center; }
+/* komentar: selector .hero-stats b */
+.hero-stats b {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--n);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+/* komentar: selector .hero-stats span */
+.hero-stats span { font-size: 13px; color: var(--t2); margin-top: 6px; display: block; }
+
+/* ---------- Bagian Konten (Section) ----------
+   Pembungkus bagian halaman beserta variasi latar alternatif. */
+/* komentar: selector .section */
+.section { padding: 80px 32px; max-width: 1100px; margin: 0 auto; }
+/* komentar: selector .section-alt */
+.section-alt {
+  background: #f1f5f9;
+  max-width: none;
+}
+/* komentar: selector .section-alt > * */
+.section-alt > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+/* komentar: selector .section-head */
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+/* komentar: selector .section-tag */
+.section-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--pri-2);
+  color: var(--pri-d);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+/* komentar: selector .section-head h2 */
+.section-head h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--n);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+/* komentar: selector .section-head p */
+.section-head p { font-size: 16px; color: var(--t2); }
+
+/* ---------- Grid Kartu Fitur ---------- */
+/* komentar: selector .fitur-grid */
+.fitur-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+/* komentar: selector .fitur-card */
+.fitur-card {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  transition: var(--tr);
+}
+/* komentar: selector .fitur-card:hover */
+.fitur-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-lg);
+  border-color: var(--pri-l);
+}
+/* komentar: selector .fitur-icon */
+.fitur-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+/* komentar: selector .fitur-card h3 */
+.fitur-card h3 { font-size: 16px; color: var(--n); font-weight: 700; margin-bottom: 6px; }
+/* komentar: selector .fitur-card p */
+.fitur-card p { font-size: 14px; color: var(--t); line-height: 1.6; }
+
+/* ---------- Langkah Alur Belajar (Steps) ---------- */
+/* komentar: selector .steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+/* komentar: selector .step */
+.step {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  text-align: center;
+}
+/* komentar: selector .step-num */
+.step-num {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  background: var(--pri);
+  color: #fff;
+  font-weight: 800;
+  font-size: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px #2b5d9e33;
+}
+/* komentar: selector .step h3 */
+.step h3 { font-size: 16px; color: var(--n); font-weight: 700; margin-bottom: 8px; }
+/* komentar: selector .step p */
+.step p { font-size: 14px; color: var(--t); line-height: 1.6; }
+
+/* ---------- Akordeon FAQ ----------
+   Menggunakan elemen <details> dan <summary> HTML5 untuk tanya jawab interaktif. */
+/* komentar: selector .faq */
+.faq { max-width: 760px; margin: 0 auto; }
+/* komentar: selector .faq details */
+.faq details {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: var(--tr);
+}
+/* komentar: selector .faq details[open] */
+.faq details[open] {
+  border-color: var(--pri-l);
+  box-shadow: 0 4px 16px #2b5d9e22;
+}
+/* komentar: selector .faq summary */
+.faq summary {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--n);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 48px;
+}
+/* komentar: selector .faq summary::-webkit-details-marker */
+.faq summary::-webkit-details-marker { display: none; }
+/* komentar: selector .faq summary::after */
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--pri);
+  transition: transform .2s;
+}
+/* komentar: selector .faq details[open] summary::after */
+.faq details[open] summary::after { content: "−"; }
+/* komentar: selector .faq details p */
+.faq details p { padding: 0 20px 20px; color: var(--t); font-size: 14px; line-height: 1.6; }
+
+/* ---------- Call To Action (CTA) ---------- */
+/* komentar: selector .cta */
+.cta { padding: 60px 32px; max-width: 900px; margin: 0 auto; }
+/* komentar: selector .cta-box */
+.cta-box {
+  background: var(--n);
+  border-radius: var(--r-xl);
+  padding: 56px 32px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 12px 32px #0f1e3a33;
+}
+/* komentar: selector .cta-box h2 */
+.cta-box h2 { font-size: 32px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+/* komentar: selector .cta-box p */
+.cta-box p { font-size: 16px; opacity: .85; margin-bottom: 24px; }
+/* komentar: selector .cta-box .btn */
+.cta-box .btn {
+  background: #fff;
+  color: var(--n);
+  box-shadow: 0 4px 12px #0000001a;
+  border: 1px solid #fff;
+}
+/* komentar: selector .cta-box .btn:hover */
+.cta-box .btn:hover { background: #f1f5f9; transform: translateY(-2px); }
+
+/* ---------- Footer Landing Page ---------- */
+/* komentar: selector .landing-foot */
+.landing-foot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 48px 32px 24px;
+  border-top: 1px solid var(--b);
+  background: var(--card);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/* komentar: selector .landing-foot b */
+.landing-foot b { display: block; color: var(--n); font-size: 14px; margin-bottom: 8px; font-weight: 700; }
+/* komentar: selector .landing-foot p */
+.landing-foot p { font-size: 13px; color: var(--t2); line-height: 1.7; }
+/* komentar: selector .landing-copy */
+.landing-copy {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--b);
+  font-size: 12px;
+  color: var(--t2);
+  margin-top: 16px;
+}
+
+/* ---------- Responsif Landing Page ---------- */
+/* komentar: selector @media (max-width: 900px) */
+@media (max-width: 900px) {
+/* komentar: selector .landing-nav */
+  .landing-nav { padding: 12px 20px; }
+/* komentar: selector .landing-nav-links */
+  .landing-nav-links { gap: 16px; }
+/* komentar: selector .landing-nav-links a:not(.btn) */
+  .landing-nav-links a:not(.btn) { display: none; }
+/* komentar: selector .hero */
+  .hero { padding: 56px 20px 40px; }
+/* komentar: selector .hero h1 */
+  .hero h1 { font-size: 38px; }
+/* komentar: selector .hero-sub */
+  .hero-sub { font-size: 16px; }
+/* komentar: selector .hero-stats */
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+/* komentar: selector .hero-stats b */
+  .hero-stats b { font-size: 26px; }
+/* komentar: selector .section */
+  .section { padding: 56px 20px; }
+/* komentar: selector .section-head h2 */
+  .section-head h2 { font-size: 28px; }
+/* komentar: selector .cta */
+  .cta { padding: 40px 20px; }
+/* komentar: selector .cta-box */
+  .cta-box { padding: 40px 24px; }
+/* komentar: selector .cta-box h2 */
+  .cta-box h2 { font-size: 24px; }
+/* komentar: selector .landing-foot */
+  .landing-foot {
+    grid-template-columns: 1fr;
+    padding: 32px 20px 20px;
+    gap: 20px;
+  }
+}
+
+/* komentar: selector @media (max-width: 560px) */
+@media (max-width: 560px) {
+/* komentar: selector .hero h1 */
+  .hero h1 { font-size: 30px; }
+/* komentar: selector .hero-actions */
+  .hero-actions { flex-direction: column; }
+/* komentar: selector .hero-actions .btn */
+  .hero-actions .btn { width: 100%; }
+}

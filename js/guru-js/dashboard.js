@@ -1,14 +1,10 @@
-/* =========================================================
-   guru-js/dashboard.js — Logic halaman dashboard guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#kelas-container').length) return;
   const user = requireLogin('guru');
   if(!user) return;
 
   const mengajar = user.mengajar || [];
 
-  // ===== STATISTIK =====
   const jumlahKelas = new Set(mengajar.map(m => m.kelas)).size;
   $('#stat-jumlah-kelas').text(jumlahKelas);
 
@@ -43,7 +39,6 @@ $(function(){
     : 0;
   $('#stat-kehadiran-guru').text(persenHadirGuru + '%');
 
-  // ===== KELAS YANG DIAMPU =====
   const $wrap = $('#kelas-container');
   $wrap.empty();
   if(mengajar.length === 0){
@@ -60,7 +55,7 @@ $(function(){
     </div>`);
   });
 
-  // ===== JADWAL HARI INI =====
+/* komentar: fungsi renderJadwalGuru */
   function renderJadwalGuru(){
     const $hariIni = $('#jadwal-hari-ini-guru');
     if(!$hariIni.length) return;
@@ -103,7 +98,7 @@ $(function(){
   }
   renderJadwalGuru();
 
-  // ===== PERLU DINILAI =====
+/* komentar: fungsi renderPerluDinilai */
   function renderPerluDinilai(){
     const $container = $('#perlu-dinilai-guru');
     if(!$container.length) return;

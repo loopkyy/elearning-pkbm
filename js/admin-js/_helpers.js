@@ -1,10 +1,4 @@
-/* =========================================================
-   admin-js/_helpers.js — Helper khusus halaman admin
-   Wajib di-load di semua halaman admin, SEBELUM file halaman.
-   ========================================================= */
-
-// ===== OPTIONS KELAS =====
-window.getKelasOptions = function(selected){
+﻿window.getKelasOptions = function(selected){
   const opsi = [
     'Paket B Kelas 7', 'Paket B Kelas 8', 'Paket B Kelas 9',
     'Paket C Kelas 10', 'Paket C Kelas 11', 'Paket C Kelas 12'
@@ -12,7 +6,6 @@ window.getKelasOptions = function(selected){
   return opsi.map(k => `<option ${k === selected ? 'selected' : ''}>${k}</option>`).join('');
 };
 
-// ===== DETEKSI PAKET DARI KELAS =====
 window.getPaketDariKelas = function(kelas){
   if(!kelas) return 'Paket C';
   if(kelas.includes('Paket B')) return 'Paket B';
@@ -20,7 +13,7 @@ window.getPaketDariKelas = function(kelas){
   return 'Paket C';
 };
 
-// ===== OPTIONS MAPEL BERDASARKAN PAKET =====
+// mapel diambil dari DB.mapelPaket, kalau kosong pakai daftar cadangan di bawah
 window.getMapelOptions = function(paket, selected){
   if(!paket) paket = 'Paket C';
   if(paket.includes('Kelas')) paket = getPaketDariKelas(paket);
@@ -50,7 +43,6 @@ window.getMapelOptions = function(paket, selected){
   return daftarMapel.map(m => `<option ${m === selected ? 'selected' : ''}>${m}</option>`).join('');
 };
 
-// ===== BARIS PENUGASAN (untuk tambah/edit guru) =====
 window.buatBarisPenugasan = function(kelas, mapel){
   const kelasDefault = kelas || 'Paket C Kelas 12';
   const paket = getPaketDariKelas(kelasDefault);
@@ -63,7 +55,6 @@ window.buatBarisPenugasan = function(kelas, mapel){
   `;
 };
 
-// ===== GENERATE PASSWORD 8 KARAKTER =====
 window.generatePassword = function(){
   const chars = 'abcdefghijkmnpqrstuvwxyz23456789';
   let pwd = '';
@@ -73,7 +64,7 @@ window.generatePassword = function(){
   return pwd;
 };
 
-// ===== FORMAT WAKTU RELATIF =====
+// hasilnya "x menit lalu", lebih dari seminggu ditampilkan sebagai tanggal biasa
 window.formatWaktuRelatif = function(isoString){
   if(!isoString) return '-';
   const sekarang = new Date();

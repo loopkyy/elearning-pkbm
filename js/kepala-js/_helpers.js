@@ -1,10 +1,4 @@
-/* =========================================================
-   kepala-js/_helpers.js — Helper khusus halaman kepala
-   Wajib di-load di semua halaman kepala, SEBELUM file halaman.
-   ========================================================= */
-
-// ===== FORMAT TANGGAL RELATIF =====
-window.waktuRelatif = function(iso){
+﻿window.waktuRelatif = function(iso){
   if(!iso) return '-';
   const d = new Date(iso);
   if(isNaN(d)) return '-';
@@ -17,7 +11,6 @@ window.waktuRelatif = function(iso){
   return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
 };
 
-// ===== FORMAT TANGGAL PANJANG =====
 window.tglPanjang = function(iso){
   if(!iso) return '-';
   const d = new Date(iso);

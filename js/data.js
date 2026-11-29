@@ -1,10 +1,8 @@
-/* =========================================================
-   data.js — Data dummy (localStorage)
-   ========================================================= */
-
+﻿// data awal buat demo. cuma dipakai kalau localStorage masih kosong
+// data.js: data awal (seed) dan semua akses ke localStorage
 const SEED = {
   users: [
-    // === SISWA ===
+    // password masih plain text karena ini prototipe tanpa backend. kalau pakai server harus di-hash
     { id:'S001', role:'siswa', email:'siti@siswa.pkbm.sch.id', pass:'siswa123',
       nama:'Siti Aisyah', nisn:'0051234567', kelas:'Paket C Kelas 12', avatar:'S',
       status:'aktif' },
@@ -18,7 +16,6 @@ const SEED = {
       nama:'Dewi Lestari', nisn:'0062223334', kelas:'Paket C Kelas 12', avatar:'D',
       status:'aktif' },
 
-    // === GURU ===
     { id:'G001', role:'guru', email:'ahmad@pkbm.sch.id', pass:'guru123',
       nama:'Ahmad Fauzi, S.Pd.', avatar:'A',
       mengajar:[
@@ -34,11 +31,9 @@ const SEED = {
         { kelas:'Paket B Kelas 8',  mapel:'Pendidikan Agama dan Budi Pekerti' }
       ] },
 
-    // === ADMIN ===
     { id:'A001', role:'admin', email:'admin@pkbm.sch.id', pass:'admin123',
       nama:'Admin PKBM', avatar:'A', hp:'081211112222' },
 
-    // === KEPALA ===
     { id:'K001', role:'kepala', email:'kepala@pkbm.sch.id', pass:'kepala123',
       nama:'H. Abdul Rahman, M.Pd.', avatar:'K' }
   ],
@@ -88,19 +83,16 @@ const SEED = {
     { id:'AG001', guruId:'G001', tanggal:'2026-11-04', status:'hadir' }
   ],
 
-  // Sesi absen dibuka guru (kode unik per siswa) — dibuat lewat halaman guru
   sesiAbsen: [],
 
   nilai: [],
 
-  // Contoh validasi biar kepala tidak kosong
   validasi: [
     { id:'V001', tipe:'nilai', guruId:'G001', kelas:'Paket C Kelas 12',
       mapel:'Matematika', semester:'Ganjil 2026/2027', rataRata:84, jumlahSiswa:3,
       status:'menunggu', tanggal:'2026-11-01' }
   ],
 
-  // Jadwal pelajaran
   jadwal: [
     { id:'J001', kelas:'Paket C Kelas 12', mapel:'Matematika', guruId:'G001',
       hari:'Senin', jamMulai:'08:00', jamSelesai:'09:30' },
@@ -110,9 +102,7 @@ const SEED = {
       hari:'Rabu', jamMulai:'10:00', jamSelesai:'11:30' }
   ],
 
-  // ===== MAPEL PER PAKET =====
-  // Paket B (SMP) -> 11 mapel (Fase D)
-  // Paket C (SMA) -> 10 mapel (fokus PKBM: vokasi, kewirausahaan, literasi digital)
+  // daftar mapel per paket, dipakai buat dropdown mapel dan buat rapor
   mapelPaket: {
     'Paket B': [
       'Pendidikan Agama dan Budi Pekerti',
@@ -148,12 +138,15 @@ const SEED = {
   logs: []
 };
 
+// pembungkus localStorage. semua key dikasih awalan pkbm_ biar ga bentrok sama web lain
 const LS = {
   get(k,f){ try{ const r=localStorage.getItem('pkbm_'+k); return r?JSON.parse(r):f; }catch(e){ return f; } },
   set(k,v){ try{ localStorage.setItem('pkbm_'+k, JSON.stringify(v)); }catch(e){} },
   del(k){ localStorage.removeItem('pkbm_'+k); }
 };
 
+// isi dari SEED hanya untuk key yang belum ada, jadi data yang sudah diubah ga ketimpa waktu refresh
+/* komentar: fungsi initData */
 function initData(){
   if(!LS.get('users'))          LS.set('users', SEED.users);
   if(!LS.get('tugas'))          LS.set('tugas', SEED.tugas);
@@ -175,13 +168,14 @@ function initData(){
 }
 initData();
 
-// Migrasi data lama: buang sesi absen rusak (tanpa jam / kode per siswa)
+// buang sesi absen lama yang formatnya rusak (belum ada jam atau kode per siswa)
 (function migrasi(){
   const sesi = LS.get('sesiAbsen', []);
   const bersih = sesi.filter(s => s.jamBuka && s.jamTutup && s.kodeSiswa);
   if(bersih.length !== sesi.length) LS.set('sesiAbsen', bersih);
 })();
 
+// semua halaman baca dan simpan data lewat objek ini, bukan langsung ke localStorage. kalau nanti ganti ke backend tinggal ubah di sini
 const DB = {
   users:        ()=>LS.get('users',[]),
   tugas:        ()=>LS.get('tugas',[]),
@@ -222,6 +216,7 @@ const DB = {
   saveBerita:       v=>LS.set('berita',v),
   saveLogs:         v=>LS.set('logs',v),
 
+  // catat siapa ngapain, nanti tampil di halaman log aktivitas admin
   catatLog: function(aksi){
     const u = LS.get('user', null);
     if(!u) return;
@@ -258,6 +253,7 @@ const DB = {
     return true;
   },
 
+  // balikin semua data ke kondisi awal, dipakai tombol reset di dashboard admin
   resetToSeed: function(){
     Object.keys(SEED).forEach(k => {
       LS.set(k, SEED[k]);

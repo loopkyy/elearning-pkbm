@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/log-aktivitas.js — Logic halaman log aktivitas
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-log').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi renderLog */
   function renderLog(){
     const $tbody = $('#tabel-log');
     if(!$tbody.length) return;

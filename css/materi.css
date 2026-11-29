@@ -1,0 +1,117 @@
+﻿/* ==========================================================================
+   MATERI STYLESHEET — E-Learning PKBM Alimmutamad
+   Digunakan pada halaman materi & unggah materi (siswa/materi.html,
+   guru/upload-materi.html). Berisi modal pratinjau materi layar penuh
+   dan thumbnail kartu video pembelajaran.
+   ========================================================================== */
+
+/* ---------- Modal Preview Materi ----------
+   Overlay layar penuh untuk menampilkan PDF, gambar, atau video embed materi. */
+/* komentar: selector .modal-preview */
+.modal-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0f1e3ae6;
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+}
+/* komentar: selector .modal-preview.show */
+.modal-preview.show { opacity: 1; pointer-events: auto; }
+
+/* komentar: selector .modal-preview-header */
+.modal-preview-header {
+  background: var(--card);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--b);
+}
+/* komentar: selector .modal-preview-header h3 */
+.modal-preview-header h3 { font-size: 16px; color: var(--n); margin: 0; }
+
+/* Tombol tutup modal preview di pojok kanan atas */
+/* komentar: selector .btn-tutup-preview */
+.btn-tutup-preview {
+  background: var(--acc-2);
+  color: var(--acc);
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+  transition: .2s;
+}
+/* komentar: selector .btn-tutup-preview:hover */
+.btn-tutup-preview:hover { background: var(--acc); color: #fff; }
+
+/* komentar: selector .modal-preview-body */
+.modal-preview-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+.modal-preview-body iframe,
+.modal-preview-body img,
+/* komentar: selector .modal-preview-body embed */
+.modal-preview-body embed {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #000;
+}
+/* komentar: selector .modal-preview-body iframe */
+.modal-preview-body iframe { width: 800px; height: 450px; border: 0; }
+
+/* ---------- Thumbnail Kartu Video ----------
+   Menampilkan pratinjau video 16:9 dengan tombol play merah di tengah. */
+/* komentar: selector .video-thumb */
+.video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+/* komentar: selector .video-thumb img */
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity .3s;
+}
+/* komentar: selector .video-thumb:hover img */
+.video-thumb:hover img { opacity: 1; }
+/* komentar: selector .video-thumb::after */
+.video-thumb::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  color: #fff;
+  background: rgba(193, 39, 45, 0.9);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}

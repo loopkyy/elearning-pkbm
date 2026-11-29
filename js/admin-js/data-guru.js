@@ -1,12 +1,9 @@
-/* =========================================================
-   admin-js/data-guru.js — Logic halaman data guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-guru').length && !$('#form-tambah-guru').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
-  // ===== RENDER TABEL GURU =====
+/* komentar: fungsi renderTabelGuru */
   function renderTabelGuru(){
     const $tbody = $('#tabel-guru');
     if(!$tbody.length) return;
@@ -54,7 +51,6 @@ $(function(){
     $('#penugasan-container .btn-hapus-penugasan').css('visibility', 'hidden');
   }
 
-  // ===== TAMBAH GURU =====
   $(document).on('click', '#btn-tambah-penugasan', function(){
     $('#penugasan-container').append(buatBarisPenugasan());
   });
@@ -70,6 +66,7 @@ $(function(){
     $('#guru-password').val(generatePassword());
   });
 
+  // satu guru bisa punya banyak penugasan (kelas + mapel), disimpan di array mengajar
   $(document).on('submit', '#form-tambah-guru', function(e){
     e.preventDefault();
 
@@ -137,7 +134,6 @@ $(function(){
     renderTabelGuru();
   });
 
-  // ===== UBAH KELAS PENUGASAN → UPDATE MAPEL =====
   $(document).on('change', '#penugasan-container .p-kelas', function(){
     const kelas = $(this).val();
     const paket = getPaketDariKelas(kelas);
@@ -155,7 +151,6 @@ $(function(){
     $mapel.html(getMapelOptions(paket, mapelValid));
   });
 
-  // ===== EDIT GURU =====
   $(document).on('click', '.btn-edit-guru', function(){
     const id = $(this).data('id');
     const users = DB.users();
@@ -263,7 +258,6 @@ $(function(){
     });
   });
 
-  // ===== LIHAT JADWAL GURU =====
   $(document).on('click', '.btn-lihat-jadwal', function(){
     const guruId = $(this).data('id');
     const guru = DB.users().find(u => u.id === guruId);
@@ -313,7 +307,7 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== HAPUS GURU =====
+  // hapus guru sekalian semua yang terkait: absensi, jadwal, sesi absen, materi, tugas, ujian, dan jawabannya
   $(document).on('click', '.btn-hapus', function(){
     const id = $(this).data('id');
     const target = DB.users().find(u => u.id === id);
@@ -341,7 +335,6 @@ $(function(){
     });
   });
 
-  // ===== RESET PASSWORD GURU =====
   $(document).on('click', '.btn-reset-pass-guru', function(){
     const id = $(this).data('id');
     const g = DB.users().find(u => u.id === id);
@@ -365,7 +358,6 @@ $(function(){
     });
   });
 
-  // ===== CARI =====
   $(document).on('input', '#search-input', function(){
     const q = $(this).val().toLowerCase();
     $('#tabel-guru tr').each(function(){

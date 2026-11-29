@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/timeline.js — Logic halaman timeline admin
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#aktivitas-siswa').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi renderAktivitasSiswa */
   function renderAktivitasSiswa(){
     const $list = $('#aktivitas-siswa');
     if(!$list.length) return;

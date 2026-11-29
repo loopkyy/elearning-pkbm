@@ -1,7 +1,4 @@
-/* =========================================================
-   guru-js/absen-guru.js — Logic halaman absen guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-absen-guru').length) return;
   const user = requireLogin('guru');
   if(!user) return;
@@ -20,6 +17,7 @@ $(function(){
     }
   });
 
+/* komentar: fungsi renderRiwayat */
   function renderRiwayat(){
     const $tb = $('#tabel-riwayat-guru');
     if(!$tb.length) return;

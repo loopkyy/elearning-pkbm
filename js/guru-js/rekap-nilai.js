@@ -1,7 +1,4 @@
-/* =========================================================
-   guru-js/rekap-nilai.js — Logic halaman rekap nilai
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-rekap-siswa').length) return;
   const user = requireLogin('guru');
   if(!user) return;
@@ -37,6 +34,8 @@ $(function(){
     renderRekap();
   });
 
+  // nilai tiap siswa dihitung langsung dari jawaban tugas dan ujian lewat hitungNilaiSiswa, bukan nilai yang disimpan
+/* komentar: fungsi renderRekap */
   function renderRekap(){
     const $tbody = $('#tabel-rekap-siswa tbody');
     if(!$tbody.length) return;
@@ -64,6 +63,7 @@ $(function(){
       const n = hitungNilaiSiswa(s.id, kelasDipilih, mapelDipilih, user.id);
       const rataTugas = n.tugas, nilaiUTS = n.uts, nilaiUAS = n.uas, nilaiAkhir = n.akhir;
 
+      // status di kolom terakhir diambil dari data pengajuan validasi ke kepala
       const validasiTerkait = DB.validasi().find(v =>
         v.tipe === 'nilai' && v.guruId === user.id &&
         v.kelas === kelasDipilih && v.mapel === mapelDipilih &&
@@ -92,6 +92,7 @@ $(function(){
 
   renderRekap();
 
+  // guru ajukan nilai satu kelas dan mapel ke kepala. yang disimpan di pengajuan cuma rata-ratanya, nilai per siswa dihitung ulang waktu kepala menyetujui
   $(document).on('click', '#btn-ajukan-validasi', function(){
     const kelas = $('#rekap-kelas').val();
     const mapel = $('#rekap-mapel').val();
@@ -102,6 +103,7 @@ $(function(){
       v.tipe === 'nilai' && v.guruId === user.id &&
       v.kelas === kelas && v.mapel === mapel && v.semester === semester && v.status === 'menunggu'
     );
+    // jangan sampai diajukan dua kali selama masih menunggu
     if(sudah){ toast(`Nilai semester ${semester} sudah diajukan! Menunggu Kepala PKBM.`, 'warn'); return; }
 
     const siswaKelas = DB.users().filter(u =>

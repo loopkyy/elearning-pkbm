@@ -1,12 +1,9 @@
-/* =========================================================
-   siswa-js/dashboard.js — Logic halaman dashboard siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#jadwal-hari-ini-siswa').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
 
-  /* ===== JADWAL HARI INI + PERLU DIKERJAKAN + STATISTIK ===== */
+/* komentar: fungsi renderDashboardSiswa */
   function renderDashboardSiswa(){
     const namaHari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
     const hariIni = namaHari[new Date().getDay()];
@@ -107,7 +104,7 @@ $(function(){
   }
   renderDashboardSiswa();
 
-  /* ===== KELAS AKADEMIK ===== */
+/* komentar: fungsi renderKelasAkademik */
   function renderKelasAkademik(){
     const $container = $('#kelas-akademik-container');
     if(!$container.length) return;

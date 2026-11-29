@@ -1,17 +1,16 @@
-/* =========================================================
-   siswa-js/ujian.js — Logic halaman ujian siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-ujian-aktif-siswa').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
 
+/* komentar: fungsi getWaktuLokal */
   function getWaktuLokal() {
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 16);
   }
 
+/* komentar: fungsi renderUjianSiswa */
   function renderUjianSiswa() {
     const $tbodyAktif = $('#tabel-ujian-aktif-siswa');
     const $tbodyArsip = $('#tabel-ujian-arsip-siswa');
@@ -78,6 +77,7 @@ $(function(){
   }
   renderUjianSiswa();
 
+  // batas waktu ujian siswa = yang lebih cepat antara jam tutup ujian dan (waktu mulai siswa + durasi)
   let timerInterval;
   let paksaKumpul = false;
 
@@ -88,6 +88,7 @@ $(function(){
 
     const now = Date.now();
     const durasiMenit = ujian.durasi || 60;
+    // waktu mulai disimpan, jadi kalau halaman di-refresh timer ga mulai dari awal lagi
     const keyStart = 'pkbm_start_ujian_' + ujian.id + '_' + user.id;
     const keyDraft = 'pkbm_draft_ujian_' + ujian.id + '_' + user.id;
 
@@ -101,6 +102,7 @@ $(function(){
 
     const batasIndividual = waktuMulaiMhs + (durasiMenit * 60 * 1000);
     const waktuTutupUjian = new Date(ujian.tutup).getTime();
+    // ambil yang paling cepat habis
     const deadlineUjian = Math.min(waktuTutupUjian, batasIndividual);
 
     let sisaWaktu = deadlineUjian - now;
@@ -188,6 +190,8 @@ $(function(){
 
     $('body').append($modal);
 
+    // tiap detik hitung sisa waktu. kalau habis jawaban dikumpulkan otomatis, paksaKumpul biar soal yang kosong tetap lolos validasi
+/* komentar: fungsi updateTimer */
     function updateTimer() {
       const skr = Date.now();
       const sisa = deadlineUjian - skr;
@@ -212,7 +216,7 @@ $(function(){
     updateTimer();
     timerInterval = setInterval(updateTimer, 1000);
 
-    // Auto-save draf
+/* komentar: fungsi simpanDrafUjian */
     function simpanDrafUjian(){
       const draft = { pg: {}, essay: {} };
       $modal.find('input[type="radio"]:checked').each(function(){
@@ -268,6 +272,7 @@ $(function(){
         });
       }
 
+      // kalau dikumpulkan manual semua soal harus dijawab, kalau karena waktu habis dikumpulkan apa adanya
       if(!valid && !paksaKumpul) {
         toast('Harap jawab semua soal sebelum mengumpulkan!', 'warn');
         return;
@@ -277,6 +282,7 @@ $(function(){
         ? Math.round((benar / ujian.soalPG.length) * 100)
         : null;
 
+      // tipe PG langsung dapat nilai, campuran dan essay nunggu dinilai guru
       let nilaiAkhir = null;
       let statusAkhir = 'menunggu';
 

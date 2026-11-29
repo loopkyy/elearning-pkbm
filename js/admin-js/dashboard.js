@@ -1,14 +1,10 @@
-/* =========================================================
-   admin-js/dashboard.js — Logic halaman dashboard admin
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#stat-guru').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
   const users = DB.users();
 
-  // ===== STATISTIK =====
   const guru = users.filter(u => u.role === 'guru').length;
   const siswaAktif = users.filter(u => u.role === 'siswa' && u.status === 'aktif').length;
   const paketC = users.filter(u => u.role === 'siswa' && u.kelas && u.kelas.includes('Paket C')).length;
@@ -22,7 +18,6 @@ $(function(){
   $('#stat-kehadiran').text(persenKehadiran + '%');
   $('#stat-paket-c').text(paketC);
 
-  // ===== AKTIVITAS HARI INI =====
   const $hariIni = $('#aktivitas-hari-ini');
   if($hariIni.length){
     $hariIni.empty();
@@ -48,7 +43,6 @@ $(function(){
     `);
   }
 
-  // ===== AKTIVITAS TERBARU =====
   const $terbaru = $('#aktivitas-terbaru');
   if($terbaru.length){
     $terbaru.empty();
@@ -75,7 +69,6 @@ $(function(){
     }
   }
 
-  // ===== RINGKASAN PAKET =====
   const $paket = $('#ringkasan-paket');
   if($paket.length){
     $paket.empty();
@@ -104,7 +97,6 @@ $(function(){
     });
   }
 
-  // ===== SETTING SEMESTER AKADEMIK =====
   const $adminSem = $('#admin-select-semester');
   if($adminSem.length){
     const semAktif = DB.semesterAktif();
@@ -114,6 +106,7 @@ $(function(){
       $adminSem.append(`<option value="${s}" ${isSel}>${s}${s === semAktif ? ' (Aktif Saat Ini)' : ''}</option>`);
     });
 
+    // semester aktif dipakai di tugas, ujian, rekap nilai, dan rapor
     $(document).on('click', '#btn-simpan-semester', function(){
       const terpilih = $('#admin-select-semester').val();
       if(!terpilih) return;
@@ -124,7 +117,7 @@ $(function(){
     });
   }
 
-  // ===== BACKUP DATA (JSON) =====
+  // backup = seluruh data di localStorage dijadikan satu file JSON
   $(document).on('click', '#btn-backup-data', function(){
     const data = DB.backupAll();
     const str = JSON.stringify(data, null, 2);
@@ -142,7 +135,7 @@ $(function(){
     toast('Cadangan data berhasil diunduh (JSON)!', 'ok');
   });
 
-  // ===== RESTORE DATA (JSON) =====
+  // restore: baca file JSON, cek formatnya dulu baru ditimpa ke localStorage
   $(document).on('change', '#input-restore-file', function(e){
     const file = e.target.files[0];
     if(!file) return;
@@ -165,7 +158,7 @@ $(function(){
     $(this).val('');
   });
 
-  // ===== RESET KE DATA AWAL (SEED) =====
+  // balik ke data awal (seed), semua data yang pernah dibuat akan hilang
   $(document).on('click', '#btn-reset-seed', function(){
     konfirmasi('PERINGATAN: Yakin ingin mereset seluruh data kembali ke kondisi awal (SEED)? Semua data buatan baru akan hilang.', () => {
       DB.resetToSeed();

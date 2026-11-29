@@ -1,7 +1,4 @@
-/* =========================================================
-   siswa-js/rapor.js — Logic halaman rapor siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-rapor').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
@@ -16,12 +13,14 @@ $(function(){
     });
   }
 
+/* komentar: fungsi renderNamaKepalaRapor */
   function renderNamaKepalaRapor() {
     const kepala = DB.users().find(u => u.role === 'kepala');
     const namaKepala = (kepala && kepala.nama) ? kepala.nama : 'Kepala PKBM Alimmutamad';
     $('#nama-kepala-rapor').text(namaKepala);
   }
 
+/* komentar: fungsi renderRekapAbsensi */
   function renderRekapAbsensi() {
     const listAbsen = DB.absensi().filter(a => a.siswaId === user.id);
     const hadir = listAbsen.filter(a => a.status === 'Hadir').length;
@@ -35,6 +34,8 @@ $(function(){
     $('#absen-alpa').text(alpa);
   }
 
+  // catatan rapor dibuat otomatis dari rata-rata nilai, mapel yang di bawah 75, dan jumlah alpa
+/* komentar: fungsi buatCatatanRapor */
   function buatCatatanRapor(nilaiSemester, rataRata) {
     const mapelPerluPendampingan = nilaiSemester
       .filter(n => Number(n.nilai) < 75)
@@ -67,6 +68,7 @@ $(function(){
     return catatan;
   }
 
+/* komentar: fungsi renderRapor */
   function renderRapor(semesterPilihan){
     const $tbody = $('#tabel-rapor tbody');
     if(!$tbody.length) return;
@@ -74,6 +76,7 @@ $(function(){
     const semester = semesterPilihan || $('#select-semester').val() || 'Ganjil 2026/2027';
     $('#judul-semester').text('Rapor ' + semester);
 
+    // rapor cuma menampilkan nilai yang sudah disahkan kepala (divalidasi = true)
     const semuaNilai = DB.nilai().filter(n =>
       n.siswaId === user.id && n.divalidasi === true
     );
@@ -95,6 +98,7 @@ $(function(){
       const nilai = Number(n.nilai);
       totalNilai += nilai;
 
+      // predikat: A >= 85, B >= 75, C >= 65, D >= 55, selebihnya E
       let predikat = 'E', badge = 'no';
       if(nilai >= 85){ predikat = 'A'; badge = 'ok'; }
       else if(nilai >= 75){ predikat = 'B'; badge = 'ok'; }

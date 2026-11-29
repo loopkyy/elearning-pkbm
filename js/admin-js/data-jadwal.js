@@ -1,18 +1,13 @@
-/* =========================================================
-   admin-js/data-jadwal.js — Logic halaman data jadwal
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-jadwal').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
-  // Isi dropdown guru
   const guruList = DB.users().filter(u => u.role === 'guru');
   const $guru = $('#jadwal-guru');
   $guru.empty().append('<option value="">-- Pilih Guru --</option>');
   guruList.forEach(g => $guru.append(`<option value="${g.id}">${esc(g.nama)}</option>`));
 
-  // Auto-select guru dari URL
   const urlParams = new URLSearchParams(window.location.search);
   const guruIdFromUrl = urlParams.get('guru');
   if(guruIdFromUrl){
@@ -44,10 +39,13 @@ $(function(){
     });
   });
 
+  // dua rentang jam bentrok kalau mulai A < selesai B dan selesai A > mulai B
+/* komentar: fungsi isOverlap */
   function isOverlap(mulaiA, selesaiA, mulaiB, selesaiB){
     return (mulaiA < selesaiB) && (selesaiA > mulaiB);
   }
 
+/* komentar: fungsi renderTabelJadwal */
   function renderTabelJadwal(){
     const $tbody = $('#tabel-jadwal');
     const data = DB.jadwal();
@@ -86,7 +84,6 @@ $(function(){
   }
   renderTabelJadwal();
 
-  // Submit tambah jadwal
   $(document).on('submit', '#form-tambah-jadwal', function(e){
     e.preventDefault();
     const guruId = $('#jadwal-guru').val();
@@ -104,6 +101,7 @@ $(function(){
 
     const [kelas, mapel] = penugasan.split('||');
 
+    // satu kelas di hari yang sama ga boleh punya dua pelajaran dengan jam tumpang tindih
     const bentrokKelas = DB.jadwal().find(j =>
       j.kelas === kelas && j.hari === hari &&
       isOverlap(jamMulai, jamSelesai, j.jamMulai, j.jamSelesai)
@@ -112,6 +110,7 @@ $(function(){
       toast(`Bentrok kelas: ${bentrokKelas.mapel} (${bentrokKelas.jamMulai}-${bentrokKelas.jamSelesai})!`, 'no'); return;
     }
 
+    // guru yang sama juga ga boleh ngajar dua kelas di jam yang sama
     const bentrokGuru = DB.jadwal().find(j =>
       j.guruId === guruId && j.hari === hari &&
       isOverlap(jamMulai, jamSelesai, j.jamMulai, j.jamSelesai)
@@ -137,7 +136,6 @@ $(function(){
     renderTabelJadwal();
   });
 
-  // Hapus jadwal
   $(document).on('click', '.btn-hapus-jadwal', function(){
     const id = $(this).data('id');
     konfirmasi('Hapus jadwal ini?', () => {
@@ -149,7 +147,6 @@ $(function(){
     });
   });
 
-  // Edit jadwal
   $(document).on('click', '.btn-edit-jadwal', function(){
     const id = $(this).data('id');
     const jadwal = DB.jadwal().find(j => j.id === id);
@@ -226,7 +223,6 @@ $(function(){
     });
   });
 
-  // Search
   $(document).on('input', '#search-jadwal', function(){
     const q = $(this).val().toLowerCase();
     $('#tabel-jadwal tr').each(function(){

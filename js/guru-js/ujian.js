@@ -1,7 +1,4 @@
-/* =========================================================
-   guru-js/ujian.js — Logic halaman ujian guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-buat-ujian').length && !$('#tabel-ujian-aktif').length) return;
   const user = requireLogin('guru');
   if(!user) return;
@@ -17,6 +14,7 @@ $(function(){
     if((t==='essay'||t==='campuran') && $('#list-soal-ujian-essay').children().length === 0) tambahSoalUjianEssay();
   });
 
+/* komentar: fungsi tambahSoalUjianPG */
   function tambahSoalUjianPG(){
     const i = $('#list-soal-ujian-pg').children().length + 1;
     $('#list-soal-ujian-pg').append(`
@@ -39,6 +37,7 @@ $(function(){
     `);
   }
 
+/* komentar: fungsi tambahSoalUjianEssay */
   function tambahSoalUjianEssay(){
     const i = $('#list-soal-ujian-essay').children().length + 1;
     $('#list-soal-ujian-essay').append(`
@@ -63,6 +62,7 @@ $(function(){
     $(this).closest('.soal-ujian-essay').remove();
   });
 
+  // mulai dan tutup = rentang waktu ujian bisa dibuka. durasi = lama pengerjaan tiap siswa (default 60 menit)
   $(document).on('submit', '#form-buat-ujian', function(e){
     e.preventDefault();
     const judul = $('#ujian-judul').val().trim();
@@ -124,6 +124,7 @@ $(function(){
     renderTabelUjian();
   });
 
+/* komentar: fungsi renderTabelUjian */
   function renderTabelUjian(){
     const $a = $('#tabel-ujian-aktif'), $b = $('#tabel-ujian-arsip');
     if(!$a.length) return;
@@ -150,7 +151,6 @@ $(function(){
   }
   renderTabelUjian();
 
-  // ===== MODAL NILAI UJIAN =====
   $(document).on('click', '.btn-lihat-pengumpulan-ujian', function(){
     const id = $(this).data('id');
     const u = DB.ujian().find(x => x.id === id);
@@ -261,7 +261,6 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== REVIEW JAWABAN UJIAN =====
   $(document).on('click', '.btn-review-jawaban', function(){
     const jid = $(this).data('id');
     const j = DB.jawabanUjian().find(x => x.id === jid);
@@ -318,7 +317,7 @@ $(function(){
     });
   });
 
-  // ===== SIMPAN NILAI UJIAN =====
+  // nilai PG sudah otomatis jadi guru cuma menilai essay. nilai akhir campuran pakai bobot yang diisi waktu ujian dibuat
   $(document).on('click', '#btn-simpan-nilai-ujian', function(){
     const $m = $(this).closest('.modal-overlay');
     const uid = $(this).data('ujian');

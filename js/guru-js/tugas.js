@@ -1,12 +1,9 @@
-/* =========================================================
-   guru-js/tugas.js — Logic halaman tugas guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-buat-tugas').length && !$('#tabel-tugas-aktif').length) return;
   const user = requireLogin('guru');
   if(!user) return;
 
-  // ===== TOGGLE TIPE =====
+  // form menyesuaikan tipe tugas: upload, pg, essay, atau campuran
   $(document).on('change', '#tugas-tipe', function(){
     const tipe = $(this).val();
     $('#pg-wrapper, #essay-wrapper, #bobot-wrapper').hide();
@@ -32,7 +29,7 @@ $(function(){
     }
   });
 
-  // ===== SOAL PG =====
+/* komentar: fungsi tambahSoalPG */
   function tambahSoalPG(){
     const index = $('#list-soal-pg').children().length + 1;
     $('#list-soal-pg').append(`
@@ -60,7 +57,7 @@ $(function(){
     `);
   }
 
-  // ===== SOAL ESSAY =====
+/* komentar: fungsi tambahSoalEssay */
   function tambahSoalEssay(){
     const index = $('#list-soal-essay').children().length + 1;
     $('#list-soal-essay').append(`
@@ -87,7 +84,7 @@ $(function(){
     $(this).closest('.soal-essay-item').remove();
   });
 
-  // ===== SUBMIT TUGAS =====
+  // validasi dulu sesuai tipe tugasnya, baru disimpan
   $(document).on('submit', '#form-buat-tugas', function(e){
     e.preventDefault();
     const judul = $('#tugas-judul').val().trim();
@@ -129,6 +126,7 @@ $(function(){
       if(!instruksi){ toast('Instruksi wajib diisi!', 'warn'); return; }
     }
 
+    // tipe campuran: bobot PG + bobot essay harus pas 100
     if(tipe === 'campuran'){
       bobotPG = parseInt($('#bobot-pg').val(), 10) || 0;
       bobotEssay = parseInt($('#bobot-essay').val(), 10) || 0;
@@ -170,6 +168,7 @@ $(function(){
       renderTabelTugas();
     };
 
+    // file diubah jadi base64 biar bisa disimpan di localStorage. dibatasi 4MB karena localStorage cuma sekitar 5MB total, di atas itu hanya nama file yang disimpan
     if(lampiran && lampiran.size <= 4 * 1024 * 1024){
       const reader = new FileReader();
       reader.onload = function(ev){ simpanTugas(ev.target.result); };
@@ -180,7 +179,7 @@ $(function(){
     }
   });
 
-  // ===== RENDER TABEL =====
+/* komentar: fungsi renderTabelTugas */
   function renderTabelTugas(){
     const $a = $('#tabel-tugas-aktif'), $b = $('#tabel-tugas-arsip');
     if(!$a.length) return;
@@ -226,7 +225,6 @@ $(function(){
   }
   renderTabelTugas();
 
-  // ===== NONAKTIF =====
   $(document).on('click', '.btn-nonaktif', function(){
     const id = $(this).data('id');
     konfirmasi('Non-aktifkan tugas ini?', () => {
@@ -236,7 +234,6 @@ $(function(){
     });
   });
 
-  // ===== AKTIFKAN LAGI =====
   $(document).on('click', '.btn-aktifkan-lagi', function(){
     const id = $(this).data('id');
     const $m = $(`<div class="modal-overlay show"><div class="modal-box">
@@ -260,7 +257,6 @@ $(function(){
     });
   });
 
-  // ===== MODAL NILAI TUGAS =====
   $(document).on('click', '.btn-lihat-pengumpulan', function(){
     const tid = $(this).data('id');
     const tugas = DB.tugas().find(t => t.id === tid);
@@ -364,7 +360,6 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== LIHAT JAWABAN =====
   $(document).on('click', '.btn-lihat-jawaban-essay, .btn-lihat-jawaban-file', function(){
     const jid = $(this).data('id');
     const tipe = $(this).data('tipe');
@@ -467,7 +462,7 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== SIMPAN NILAI TUGAS =====
+  // simpan nilai manual dari guru. untuk campuran: nilai akhir = (nilai PG x bobot PG + nilai essay x bobot essay) / 100
   $(document).on('click', '#btn-simpan-nilai', function(){
     const $m = $(this).closest('.modal-overlay');
     const tid = $(this).data('tugas');

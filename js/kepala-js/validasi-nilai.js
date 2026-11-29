@@ -1,12 +1,8 @@
-/* =========================================================
-   kepala-js/validasi-nilai.js — Logic validasi & pengesahan rapor
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-val-nilai').length && !$('#tabel-kelas-rapor').length) return;
   const user = requireLogin('kepala');
   if(!user) return;
 
-  // Inisialisasi Pilihan Semester
   const $semSelect = $('#select-semester-kepala');
   if($semSelect.length){
     const semAktif = DB.semesterAktif();
@@ -17,11 +13,13 @@ $(function(){
     });
   }
 
+/* komentar: fungsi getSemesterPilihan */
   function getSemesterPilihan(){
     return $('#select-semester-kepala').val() || DB.semesterAktif();
   }
 
-  // ===== BAGIAN 1: STATUS PENGESAHAN RAPOR KELAS (KOLEKTIF FULL MAPEL) =====
+  // bagian atas: status rapor tiap kelas. baru bisa disahkan kalau semua mapel wajib sudah ada nilainya
+/* komentar: fungsi renderStatusKelasRapor */
   function renderStatusKelasRapor(){
     const $tbody = $('#tabel-kelas-rapor tbody');
     if(!$tbody.length) return;
@@ -52,7 +50,6 @@ $(function(){
         return;
       }
 
-      // Hitung berapa mapel yang sudah punya nilai lengkap untuk semua siswa di kelas ini
       let mapelLengkapCount = 0;
       let totalSemuaNilai = 0;
       let totalEntriNilai = 0;
@@ -65,7 +62,6 @@ $(function(){
             totalSemuaNilai += Number(entry.nilai);
             totalEntriNilai++;
           } else {
-            // Cek jika ada di hitungNilaiSiswa
             const autoN = hitungNilaiSiswa(s.id, kelas, mapel);
             if(autoN.akhir > 0){
               totalSemuaNilai += autoN.akhir;
@@ -137,7 +133,8 @@ $(function(){
     });
   }
 
-  // ===== BAGIAN 2: DAFTAR SETORAN NILAI PER MAPEL DARI TUTOR =====
+  // bagian bawah: daftar pengajuan nilai dari guru (menunggu, disetujui, ditolak)
+/* komentar: fungsi renderValidasiNilai */
   function renderValidasiNilai(){
     const $tbody = $('#tabel-val-nilai tbody');
     if(!$tbody.length) return;
@@ -194,6 +191,7 @@ $(function(){
     });
   }
 
+/* komentar: fungsi renderSemua */
   function renderSemua(){
     renderStatusKelasRapor();
     renderValidasiNilai();
@@ -205,7 +203,6 @@ $(function(){
     renderSemua();
   });
 
-  // ===== LIHAT MATRIKS NILAI KELAS (SELURUH SISWA × SELURUH MAPEL) =====
   $(document).on('click', '.btn-matriks-nilai', function(){
     const kelas = $(this).data('kelas');
     const semester = getSemesterPilihan();
@@ -293,7 +290,7 @@ $(function(){
     $m.on('click', function(e){ if(e.target === this) $m.remove(); });
   });
 
-  // ===== TOMBOL PEMBANTU PENGUJIAN: SIMULASI PENUH KELAS =====
+  // tombol bantu buat demo: ngisi nilai contoh ke semua mapel supaya rapor bisa langsung disahkan. bukan fitur asli
   $(document).on('click', '.btn-simulasi-lengkap', function(){
     const kelas = $(this).data('kelas');
     const semester = getSemesterPilihan();
@@ -333,7 +330,7 @@ $(function(){
     });
   });
 
-  // ===== SAHKAN & TERBITKAN RAPOR RESMI SATU KELAS =====
+  // pengesahan satu kelas sekaligus. semua nilainya jadi divalidasi = true, baru setelah itu muncul di rapor siswa
   $(document).on('click', '.btn-sahkan-rapor-kelas', function(){
     const kelas = $(this).data('kelas');
     const semester = getSemesterPilihan();
@@ -344,7 +341,6 @@ $(function(){
     konfirmasi(`Sahkan dan terbitkan Rapor Resmi untuk seluruh peserta didik kelas ${kelas} (${semester})?\nRapor akan langsung dapat diakses dan dicetak oleh seluruh siswa di portal siswa.`, () => {
       let dataNilai = DB.nilai();
 
-      // Pastikan semua nilai untuk kelas & semester ini ditandai divalidasi: true
       siswaKelas.forEach(s => {
         mapelWajib.forEach((m, idx) => {
           let ada = dataNilai.find(n => n.siswaId === s.id && n.kelas === kelas && n.mapel === m && n.semester === semester);
@@ -358,6 +354,7 @@ $(function(){
               kelas: kelas,
               mapel: m,
               semester: semester,
+              // mapel yang belum punya nilai diisi 80 sebagai default, jadi bukan nilai asli
               nilai: autoN.akhir > 0 ? autoN.akhir : 80,
               divalidasi: true,
               tanggal: new Date().toISOString()
@@ -368,7 +365,6 @@ $(function(){
 
       DB.saveNilai(dataNilai);
 
-      // Simpan catatan pengesahan kelas
       let validasi = DB.validasi();
       validasi.unshift({
         id: 'VRK' + Date.now(),
@@ -387,7 +383,6 @@ $(function(){
     });
   });
 
-  // ===== DETAIL NILAI PER MAPEL DARI TUTOR =====
   $(document).on('click', '.btn-detail-nilai', function(){
     const id = $(this).data('id');
     const v = DB.validasi().find(x => x.id === id);
@@ -463,6 +458,7 @@ $(function(){
     $(`#tabel-val-nilai .btn-tolak[data-id="${id}"]`).trigger('click');
   });
 
+  // kalau disetujui, nilai tiap siswa dihitung dan masuk ke tabel nilai, tapi belum tampil di rapor (divalidasi masih false) sampai kelasnya disahkan
   $(document).on('click', '#tabel-val-nilai .btn-setuju, #tabel-val-nilai .btn-tolak', function(){
     const id = $(this).data('id');
     const isSetuju = $(this).hasClass('btn-setuju');
@@ -495,7 +491,7 @@ $(function(){
               mapel: v.mapel,
               semester: v.semester || getSemesterPilihan(),
               nilai: nilaiAkhir,
-              divalidasi: false, // Menunggu pengesahan rapor kelas
+              divalidasi: false,
               tanggal: new Date().toISOString()
             });
           }

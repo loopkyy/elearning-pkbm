@@ -1,12 +1,6 @@
-/* =========================================================
-   login.js — Handle login staf (Admin/Guru/Kepala) & Siswa
-   ========================================================= */
-
+﻿// login.js: proses login staf dan siswa, keduanya lewat fungsi prosesLogin
 $(function(){
 
-  // =========================================
-  // 1. KONFIGURASI REDIRECT
-  // =========================================
   const REDIRECT = {
     siswa:  'siswa/dashboard.html',
     guru:   'guru/dashboard.html',
@@ -14,31 +8,28 @@ $(function(){
     kepala: 'kepala/dashboard.html'
   };
 
-  // =========================================
-  // 2. PROSES LOGIN UTAMA
-  // =========================================
+  // hanyaSiswa = true dipakai di login-siswa.html. akun siswa ga boleh masuk lewat form staf, begitu juga sebaliknya
+/* komentar: fungsi prosesLogin */
   function prosesLogin(email, pass, msgEl, formGroupEl, hanyaSiswa){
     email = email.trim().toLowerCase();
 
     const $err = $(formGroupEl).find('.error-msg').first();
 
-    // Reset error state
     $(formGroupEl).removeClass('invalid');
     $(msgEl).text('').removeClass('bd no bd ok show');
 
-    // Cari user di database
+    // email dan password langsung dicocokkan ke data di localStorage
     const user = DB.users().find(u =>
       u.email.toLowerCase() === email && u.pass === pass
     );
 
     if(!user){
-      // Tampilkan error di field (bukan toast)
       $(formGroupEl).addClass('invalid');
       $err.text('Email atau password salah.');
       return;
     }
 
-    // Akun harus aktif (siswa baru berstatus 'pending' sampai diaktifkan admin)
+    // akun baru berstatus pending sampai admin mengaktifkan
     if(user.status === 'pending'){
       $(formGroupEl).addClass('invalid');
       $err.text('Akun Anda belum diaktifkan admin PKBM.');
@@ -50,7 +41,6 @@ $(function(){
       return;
     }
 
-    // Validasi Role (Siswa vs Staf)
     if(hanyaSiswa && user.role !== 'siswa'){
       $(formGroupEl).addClass('invalid');
       $err.text('Akun ini bukan akun siswa.');
@@ -64,10 +54,9 @@ $(function(){
       return;
     }
 
-    // Hapus sesi lama
     localStorage.removeItem('pkbm_user');
 
-    // Simpan sesi baru
+    // yang disimpan ke sesi cuma data yang dibutuhkan antar halaman, password ga ikut
     const sesi = {
       id: user.id,
       role: user.role,
@@ -83,15 +72,12 @@ $(function(){
 
     toast('Selamat datang, ' + user.nama.split(' ')[0] + '!', 'ok');
     
-    // Redirect setelah 800ms
+    // pakai replace biar tombol back ga balik ke halaman login
     setTimeout(()=> {
       window.location.replace(REDIRECT[user.role]);
     }, 800);
   }
 
-  // =========================================
-  // 3. TOGGLE PASSWORD (LOGIN STAF)
-  // =========================================
   $('#toggle-pass').on('click', function(){
     const $inp = $('#password');
     const isPass = $inp.attr('type') === 'password';
@@ -101,9 +87,6 @@ $(function(){
     $('#icon-eye-off').toggle(isPass);
   });
 
-  // =========================================
-  // 4. TOGGLE PASSWORD (LOGIN SISWA)
-  // =========================================
   $('#toggle-pass-siswa').on('click', function(){
     const $inp = $('#password-siswa');
     const isPass = $inp.attr('type') === 'password';
@@ -113,9 +96,6 @@ $(function(){
     $('#icon-eye-off-siswa').toggle(isPass);
   });
 
-  // =========================================
-  // 5. HILANGKAN ERROR SAAT MENGETIK
-  // =========================================
   $('#email, #password').on('input', function(){ 
     $('#group-email').removeClass('invalid'); 
   });
@@ -124,9 +104,7 @@ $(function(){
     $('#group-email-siswa').removeClass('invalid'); 
   });
 
-  // =========================================
-  // 6. SUBMIT FORM LOGIN STAF
-  // =========================================
+  // cek format email dan panjang password dulu sebelum dicocokkan ke data
   $('#form-login').on('submit', function(e){
     e.preventDefault();
     
@@ -134,7 +112,6 @@ $(function(){
     const pass = $('#password').val().trim();
     let isValid = true;
 
-    // Validasi Email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!email || !emailRegex.test(email)){
       $('#group-email').addClass('invalid');
@@ -142,7 +119,6 @@ $(function(){
       isValid = false;
     }
 
-    // Validasi Password
     if(!pass || pass.length < 6){
       $('#group-password').addClass('invalid');
       $('#err-password').text('Password minimal 6 karakter.');
@@ -151,13 +127,9 @@ $(function(){
 
     if(!isValid) return;
 
-    // Lanjut proses login staf
     prosesLogin(email, pass, '#login-msg', '#group-email', false);
   });
 
-  // =========================================
-  // 7. SUBMIT FORM LOGIN SISWA
-  // =========================================
   $('#form-login-siswa').on('submit', function(e){
     e.preventDefault();
     
@@ -165,7 +137,6 @@ $(function(){
     const pass = $('#password-siswa').val().trim();
     let isValid = true;
 
-    // Validasi Email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!email || !emailRegex.test(email)){
       $('#group-email-siswa').addClass('invalid');
@@ -173,7 +144,6 @@ $(function(){
       isValid = false;
     }
 
-    // Validasi Password
     if(!pass || pass.length < 6){
       $('#group-password-siswa').addClass('invalid');
       $('#err-password-siswa').text('Password minimal 6 karakter.');
@@ -182,7 +152,6 @@ $(function(){
 
     if(!isValid) return;
 
-    // Lanjut proses login siswa
     prosesLogin(email, pass, '#login-msg-siswa', '#group-email-siswa', true);
   });
 

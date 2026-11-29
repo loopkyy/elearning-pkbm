@@ -1,11 +1,9 @@
-/* =========================================================
-   siswa-js/tugas.js — Logic halaman tugas siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-tugas-aktif-siswa').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
 
+/* komentar: fungsi renderTugasSiswa */
   function renderTugasSiswa() {
     const $tbodyAktif = $('#tabel-tugas-aktif-siswa');
     const $tbodyArsip = $('#tabel-tugas-arsip-siswa');
@@ -232,6 +230,8 @@ $(function(){
       $(this).closest('.opsi-pg').css('background', 'var(--pri-2)').css('border-color', 'var(--pri)');
     });
 
+    // jawaban disimpan otomatis ke localStorage biar ga hilang kalau halaman kebuka ulang
+/* komentar: fungsi simpanDrafTugas */
     function simpanDrafTugas(){
       const draft = { pg: {}, essay: $('#jawaban-essay').val() || '', campuran: {} };
       $modal.find('input[type="radio"]:checked').each(function(){
@@ -248,6 +248,7 @@ $(function(){
     $modal.on('click', '[data-tutup]', function(){ $modal.remove(); });
     $modal.on('click', function(e){ if(e.target === this) $modal.remove(); });
 
+    // satu siswa cuma bisa mengumpulkan sekali per tugas
     $modal.find('#form-kerjakan-tugas').on('submit', function(e){
       e.preventDefault();
       if(DB.jawaban().find(j => j.tugasId === tugas.id && j.siswaId === user.id)){
@@ -264,6 +265,7 @@ $(function(){
       };
 
       if(tugas.tipe === 'pg') {
+        // PG dinilai otomatis: jumlah benar dibagi jumlah soal x 100, statusnya langsung dinilai
         let jawabanPG = [], lengkap = true, benar = 0;
         for(let i = 0; i < tugas.soalPG.length; i++) {
           const dipilih = $(`input[name="soal-${i}"]:checked`).val();
@@ -283,6 +285,7 @@ $(function(){
         if(!teks) { toast('Jawaban tidak boleh kosong!', 'warn'); return; }
         newJawaban.jawabanTeks = teks;
       }
+      // campuran: PG langsung dinilai, essay nunggu guru. nilai akhir masih null sampai guru selesai menilai essay
       else if(tugas.tipe === 'campuran') {
         let jawabanPG = [], lengkapPG = true, benar = 0;
         for(let i = 0; i < tugas.soalPG.length; i++) {
@@ -315,6 +318,7 @@ $(function(){
         const file = $('#jawaban-file')[0].files[0];
         if(!file) { toast('Pilih file terlebih dahulu!', 'warn'); return; }
 
+        // cuma terima PDF, Word, atau gambar
         const allowedExt = ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png'];
         const ext = '.' + file.name.split('.').pop().toLowerCase();
         if(!allowedExt.includes(ext)){

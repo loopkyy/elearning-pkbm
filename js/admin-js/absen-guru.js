@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/absen-guru.js — Logic halaman absen guru (admin)
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tabel-absen-body').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi renderAbsenGuru */
   function renderAbsenGuru(filterDari, filterSampai){
     const $tbody = $('#tabel-absen-body');
     if(!$tbody.length) return;

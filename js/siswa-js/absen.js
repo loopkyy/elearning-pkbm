@@ -1,18 +1,16 @@
-/* =========================================================
-   siswa-js/absen.js — Logic halaman absen siswa
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#list-sesi-absen').length && !$('#tabel-riwayat').length) return;
   const user = requireLogin('siswa');
   if(!user) return;
 
+/* komentar: fungsi getWaktuLokal */
   function getWaktuLokal() {
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 16);
   }
 
-  /* ===== RIWAYAT ABSEN ===== */
+/* komentar: fungsi renderRiwayatAbsen */
   function renderRiwayatAbsen(){
     const $tb = $('#tabel-riwayat tbody');
     if(!$tb.length) return;
@@ -42,7 +40,8 @@ $(function(){
   }
   renderRiwayatAbsen();
 
-  /* ===== SESI ABSEN AKTIF ===== */
+  // yang tampil cuma sesi untuk kelas siswa ini. sebelum jam buka hanya info jamnya, begitu dibuka baru ada form absen
+/* komentar: fungsi renderAbsenSiswa */
   function renderAbsenSiswa(){
     const $container = $('#list-sesi-absen');
     if(!$container.length) return;
@@ -77,6 +76,7 @@ $(function(){
     }
 
     sesiBuka.forEach(s => {
+      // kode milik siswa yang lagi login, dibuat guru waktu sesi dibuka
       const kodeSaya = s.kodeSiswa && s.kodeSiswa[user.id] ? s.kodeSiswa[user.id] : null;
       if(!kodeSaya) return;
 
@@ -188,7 +188,6 @@ $(function(){
   }
   renderAbsenSiswa();
 
-  // Tab switch
   $(document).on('click', '.tab-absen', function(){
     const tab = $(this).data('tab');
     const sesiId = $(this).data('sesi');
@@ -200,7 +199,7 @@ $(function(){
     $(`.panel-absen[data-panel="${tab}"][data-sesi="${sesiId}"]`).show();
   });
 
-  // Hadir
+  // absen Hadir. dicek satu-satu: belum pernah absen, masih dalam jam sesi, sesi belum ditutup, dan kodenya ada
   $(document).on('click', '.btn-absen-kode', function(){
     const sesiId = $(this).data('id');
     const statusAbsen = $(this).data('status');
@@ -238,7 +237,7 @@ $(function(){
     renderRiwayatAbsen();
   });
 
-  // Izin/Sakit
+  // Izin/Sakit wajib isi alasan dan pilih file bukti. yang disimpan cuma nama filenya
   $(document).on('click', '.btn-absen-bukti', function(){
     const sesiId = $(this).data('id');
     const statusAbsen = $(this).data('status');

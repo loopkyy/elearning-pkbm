@@ -1,17 +1,17 @@
-/* =========================================================
-   guru-js/sesi-absen.js — Logic halaman sesi absen guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-buka-sesi').length) return;
   const user = requireLogin('guru');
   if(!user) return;
 
+/* komentar: fungsi getWaktuLokal */
   function getWaktuLokal(){
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 16);
   }
 
+  // kode acak 6 karakter
+/* komentar: fungsi generateKodeUnik */
   function generateKodeUnik(){
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let k = '';
@@ -19,6 +19,8 @@ $(function(){
     return k;
   }
 
+  // status sesi dihitung dari jam sekarang vs jam buka/tutup: Belum Dibuka, Aktif, Lewat Jam, atau Ditutup (manual)
+/* komentar: fungsi renderSesi */
   function renderSesi(){
     const $tb = $('#tabel-sesi-body, #tabel-sesi tbody').first();
     if(!$tb.length) return;
@@ -82,6 +84,7 @@ $(function(){
     if(!kelas || !mapel || !tgl || !jamBuka || !jamTutup){ toast('Lengkapi semua data!', 'warn'); return; }
     if(jamBuka >= jamTutup){ toast('Jam tutup harus lebih dari jam buka!', 'warn'); return; }
 
+    // satu guru cuma boleh punya satu sesi aktif untuk kelas dan tanggal yang sama
     const bentrok = DB.sesiAbsen().find(s =>
       s.guruId === user.id && s.kelas === kelas && s.tanggal === tgl && s.status === 'aktif'
     );
@@ -90,6 +93,7 @@ $(function(){
     const siswaKelas = DB.users().filter(u => u.role === 'siswa' && u.kelas === kelas && u.status === 'aktif');
     if(siswaKelas.length === 0){ toast('Tidak ada siswa aktif di kelas ini!', 'warn'); return; }
 
+    // tiap siswa dapat kode sendiri dan ga boleh kembar dalam satu sesi (pakai Set buat ngecek)
     const kodeSiswa = {};
     const usedKode = new Set();
     siswaKelas.forEach(s => {
@@ -122,6 +126,7 @@ $(function(){
     }, 300);
   });
 
+  // kalau sesi ditutup manual, siswa yang belum absen langsung dicatat Alpa
   $(document).on('click', '.btn-tutup-sesi', function(){
     const id = $(this).data('id');
     konfirmasi('Tutup sesi ini? Siswa yang belum absen akan otomatis ditandai ALPA.', () => {

@@ -1,3 +1,4 @@
+﻿<!-- komentar: login-siswa.html -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,21 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<style>
-  /* Style tambahan untuk error message & icon */
-  .input-group { position: relative; display: flex; align-items: center; }
-  .input-group input { width: 100%; padding-right: 44px; }
-  .btn-icon {
-    position: absolute; right: 8px; background: none; border: none;
-    cursor: pointer; padding: 6px; display: flex; align-items: center;
-    color: var(--t2); transition: color 0.2s;
-  }
-  .btn-icon:hover { color: var(--pri); }
-  .error-msg { color: #c1272d; font-size: 12px; margin-top: 4px; display: none; }
-  .form-group.invalid input { border-color: #c1272d; }
-  .form-group.invalid .error-msg { display: block; }
-</style>
+<!-- Stylesheet modular: variabel & reset, komponen UI, dan tampilan login -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/login.css">
 </head>
 <body class="login">
 
@@ -80,7 +70,7 @@
 
   </form>
 
-  <p style="text-align:center;font-size:13px;color:var(--t2);margin-top:18px">
+  <p class="lg-help">
     Belum punya akun? <b>Hubungi admin PKBM</b>
   </p>
 

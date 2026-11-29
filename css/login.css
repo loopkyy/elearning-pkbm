@@ -1,0 +1,240 @@
+﻿/* ==========================================================================
+   LOGIN STYLESHEET — E-Learning PKBM Alimmutamad
+   Digunakan oleh halaman index.html (login staf) dan login-siswa.html.
+   Berisi tata letak kartu login, input password dengan ikon toggle,
+   pesan validasi form login, pemisah, dan tombol masuk siswa.
+   ========================================================================== */
+
+/* ---------- Tata Letak Halaman Login ----------
+   Memusatkan kartu login secara vertikal dan horizontal di tengah viewport. */
+/* komentar: selector body.login */
+body.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--bg);
+  grid-template-columns: 1fr;
+}
+
+/* komentar: selector .lg */
+.lg {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-xl);
+  padding: 36px 32px;
+  box-shadow: var(--sh-lg);
+}
+
+/* komentar: selector .lg-logo */
+.lg-logo {
+  width: 88px;
+  height: 88px;
+  display: block;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+/* komentar: selector .lg h1 */
+.lg h1 {
+  font-size: 24px;
+  color: var(--n);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -.02em;
+}
+
+/* komentar: selector .lg > p */
+.lg > p {
+  text-align: center;
+  color: var(--t2);
+  font-size: 14px;
+  margin: 6px 0 24px;
+}
+
+/* komentar: selector .lg-foot */
+.lg-foot {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--t2);
+}
+
+/* Tautan kembali dari halaman login siswa ke landing page */
+/* komentar: selector .lg-back */
+.lg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--t2);
+  margin-bottom: 12px;
+  text-decoration: none;
+  transition: var(--tr);
+}
+/* komentar: selector .lg-back:hover */
+.lg-back:hover { color: var(--pri); }
+
+/* ---------- Input Password & Validasi Form Login ----------
+   Mengatur tombol ikon lihat/sembunyi password di dalam input serta
+   menampilkan pesan error saat field tidak valid. */
+/* komentar: selector .input-group */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+/* komentar: selector .input-group input */
+.input-group input {
+  width: 100%;
+  padding-right: 44px;
+}
+/* komentar: selector .btn-icon */
+.btn-icon {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  color: var(--t2);
+  transition: color 0.2s;
+}
+/* komentar: selector .btn-icon:hover */
+.btn-icon:hover { color: var(--pri); }
+
+/* komentar: selector .error-msg */
+.error-msg {
+  color: var(--acc);
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+/* komentar: selector .form-group.invalid input */
+.form-group.invalid input { border-color: var(--acc); }
+/* komentar: selector .form-group.invalid .error-msg */
+.form-group.invalid .error-msg { display: block; }
+
+/* Pesan error autentikasi dari login.js */
+/* komentar: selector .login-msg */
+.login-msg {
+  color: var(--acc);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 18px;
+  display: none;
+  text-align: center;
+}
+/* komentar: selector .login-msg.show */
+.login-msg.show { display: block; }
+
+/* ---------- Akun Demo & Pemisah Login ----------
+   Tombol pilihan akun demo dan garis pemisah "atau" sebelum tombol siswa. */
+/* komentar: selector .akun-demo-wrap */
+.akun-demo-wrap { text-align: center; margin-top: 22px; }
+/* komentar: selector .btn-peran */
+.btn-peran {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: #f8fafc;
+  border: 1px solid var(--b);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: var(--tr);
+  font-family: inherit;
+}
+/* komentar: selector .btn-peran:hover */
+.btn-peran:hover {
+  background: var(--pri-2);
+  border-color: var(--pri-l);
+  transform: translateX(2px);
+}
+/* komentar: selector .btn-peran b */
+.btn-peran b { font-size: 13px; color: var(--n); font-weight: 600; }
+/* komentar: selector .btn-peran small */
+.btn-peran small { font-size: 11px; color: var(--t2); font-weight: 400; }
+
+/* komentar: selector .login-divider */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--t2);
+  font-size: 12px;
+}
+.login-divider::before,
+/* komentar: selector .login-divider::after */
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--b);
+}
+
+/* ---------- Tombol Masuk sebagai Siswa ----------
+   Kartu tautan menuju portal landing siswa pada halaman index.html. */
+/* komentar: selector .btn-siswa */
+.btn-siswa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 2px solid var(--pri);
+  color: var(--pri-d);
+  border-radius: var(--r);
+  transition: var(--tr);
+  text-decoration: none;
+  width: 100%;
+}
+/* komentar: selector .btn-siswa:hover */
+.btn-siswa:hover {
+  background: var(--pri-2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #2b5d9e22;
+}
+/* komentar: selector .btn-siswa-icon */
+.btn-siswa-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: var(--pri-2);
+  color: var(--pri);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+/* komentar: selector .btn-siswa-text */
+.btn-siswa-text { flex: 1; line-height: 1.3; text-align: left; }
+/* komentar: selector .btn-siswa-text b */
+.btn-siswa-text b { display: block; font-size: 15px; font-weight: 700; color: var(--pri-d); }
+/* komentar: selector .btn-siswa-text small */
+.btn-siswa-text small { font-size: 11px; color: var(--t2); font-weight: 400; }
+/* komentar: selector .btn-siswa-arrow */
+.btn-siswa-arrow { flex-shrink: 0; color: var(--pri); }
+
+/* ---------- Utilitas Teks Bantuan Login Siswa ---------- */
+/* komentar: selector .lg-help */
+.lg-help {
+  text-align: center;
+  font-size: 13px;
+  color: var(--t2);
+  margin-top: 18px;
+}
+
+/* ---------- Responsif Halaman Login ---------- */
+/* komentar: selector @media (max-width: 560px) */
+@media (max-width: 560px) {
+/* komentar: selector .lg */
+  .lg { padding: 28px 22px; }
+}

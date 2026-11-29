@@ -1,11 +1,9 @@
-/* =========================================================
-   admin-js/profil.js — Logic halaman profil admin
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#form-profil').length && !$('#form-password').length) return;
   const user = requireLogin('admin');
   if(!user) return;
 
+/* komentar: fungsi isiProfil */
   function isiProfil(){
     const u = getUser();
     if(!u) return;

@@ -1,7 +1,4 @@
-/* =========================================================
-   kepala-js/profil.js — Logic halaman profil kepala
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#profil-nama').length) return;
   const user = requireLogin('kepala');
   if(!user) return;

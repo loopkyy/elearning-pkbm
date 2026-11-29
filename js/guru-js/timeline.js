@@ -1,13 +1,11 @@
-/* =========================================================
-   guru-js/timeline.js — Logic halaman timeline guru
-   ========================================================= */
-$(function(){
+﻿$(function(){
   if(!$('#tl-feed').length) return;
   const user = requireLogin('guru');
   if(!user) return;
 
   let filterAktif = 'semua';
 
+/* komentar: fungsi waktuRelatif */
   function waktuRelatif(iso){
     if(!iso) return '-';
     const d = new Date(iso);
@@ -21,6 +19,7 @@ $(function(){
     return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
   }
 
+/* komentar: fungsi tglPanjang */
   function tglPanjang(iso){
     if(!iso) return '-';
     const d = new Date(iso);
@@ -28,9 +27,12 @@ $(function(){
     return d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
   }
 
+/* komentar: fungsi tugasGuru */
   function tugasGuru(){ return DB.tugas().filter(t => t.guruId === user.id); }
+/* komentar: fungsi ujianGuru */
   function ujianGuru(){ return DB.ujian().filter(u => u.guruId === user.id); }
 
+/* komentar: fungsi renderPerluDinilai */
   function renderPerluDinilai(){
     const $list = $('#tl-nilai-list');
     const $cnt  = $('#tl-cnt-nilai');
@@ -88,6 +90,7 @@ $(function(){
     });
   }
 
+/* komentar: fungsi renderFeed */
   function renderFeed(){
     const $feed = $('#tl-feed');
     if(!$feed.length) return;
@@ -169,6 +172,7 @@ $(function(){
     });
   }
 
+/* komentar: fungsi renderBeritaList */
   function renderBeritaList(){
     const $list = $('#tl-berita-list');
     if(!$list.length) return;

@@ -1,0 +1,559 @@
+﻿/* ==========================================================================
+   COMPONENTS STYLESHEET — E-Learning PKBM Alimmutamad
+   Berisi seluruh komponen UI reusable: card, grid, stat card, kartu kelas,
+   progress bar, badge, tombol, tabel, form & validasi error, dropzone,
+   info box, activity log, empty state, chip filter, toast, dan modal konfirmasi.
+   ========================================================================== */
+
+/* ---------- Card ----------
+   Wadah konten utama dengan latar putih, border tipis, dan efek hover bayangan. */
+/* komentar: selector .card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--sh-sm);
+  transition: var(--tr);
+}
+/* komentar: selector .card:hover */
+.card:hover { box-shadow: var(--sh); }
+
+/* komentar: selector .card-title */
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+/* komentar: selector .card-title h2 */
+.card-title h2 {
+  font-size: 16px;
+  color: var(--n);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+/* komentar: selector .card-title p */
+.card-title p { font-size: 13px; color: var(--t2); margin-top: 2px; }
+
+/* ---------- Sistem Grid ----------
+   Utilitas tata letak grid 2, 3, 4 kolom dan grid otomatis responsif. */
+/* komentar: selector .grid */
+.grid { display: grid; gap: 16px; }
+/* komentar: selector .grid-2 */
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+/* komentar: selector .grid-3 */
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+/* komentar: selector .grid-4 */
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+/* komentar: selector .grid-auto */
+.grid-auto { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+/* ---------- Stat Card ----------
+   Kartu ringkasan metrik/angka dashboard dengan ikon berwarna. */
+/* komentar: selector .stat-card */
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--tr);
+}
+/* komentar: selector .stat-card:hover */
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--sh-lg); }
+/* komentar: selector .stat-card .stat-icon */
+.stat-card .stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  background: var(--pri-2);
+  color: var(--pri);
+}
+/* komentar: selector .stat-card .stat-num */
+.stat-card .stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--n);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+/* komentar: selector .stat-card .stat-label */
+.stat-card .stat-label { font-size: 13px; color: var(--t2); margin-top: 4px; }
+/* komentar: selector .stat-card.green .stat-icon */
+.stat-card.green .stat-icon { background: var(--ok-2); color: var(--ok); }
+/* komentar: selector .stat-card.orange .stat-icon */
+.stat-card.orange .stat-icon { background: var(--warn-2); color: var(--warn); }
+/* komentar: selector .stat-card.red .stat-icon */
+.stat-card.red .stat-icon { background: var(--acc-2); color: var(--acc); }
+
+/* ---------- Kartu Kelas ----------
+   Kartu informasi mata pelajaran / kelas beserta tag paket (A, B, C). */
+/* komentar: selector .kelas-card */
+.kelas-card {
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: var(--tr);
+  position: relative;
+}
+/* komentar: selector .kelas-card:hover */
+.kelas-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-lg);
+  border-color: var(--pri-l);
+}
+/* komentar: selector .kelas-card .kelas-head */
+.kelas-card .kelas-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* komentar: selector .kelas-card h3 */
+.kelas-card h3 {
+  font-size: 16px;
+  color: var(--n);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+/* komentar: selector .kelas-card .kelas-meta */
+.kelas-card .kelas-meta {
+  font-size: 13px;
+  color: var(--t2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* komentar: selector .kelas-card .kelas-meta b */
+.kelas-card .kelas-meta b { color: var(--n); font-weight: 600; }
+
+/* komentar: selector .kelas-tag */
+.kelas-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--pri-2);
+  color: var(--pri-d);
+  white-space: nowrap;
+}
+/* komentar: selector .kelas-tag.a */
+.kelas-tag.a { background: var(--ok-2); color: #065f46; }
+/* komentar: selector .kelas-tag.b */
+.kelas-tag.b { background: var(--pri-2); color: #1e4275; }
+/* komentar: selector .kelas-tag.c */
+.kelas-tag.c { background: var(--acc-2); color: #7f1d1d; }
+
+/* ---------- Progress Bar ----------
+   Indikator kemajuan belajar dengan animasi pengisian lebar (--w). */
+/* komentar: selector .pg */
+.pg {
+  height: 6px;
+  background: var(--b);
+  border-radius: 99px;
+  overflow: hidden;
+}
+/* komentar: selector .pg i */
+.pg i {
+  display: block;
+  height: 100%;
+  background: var(--pri);
+  border-radius: 99px;
+  width: 0;
+  animation: isi 1s ease forwards;
+}
+/* komentar: selector @keyframes isi */
+@keyframes isi { to { width: var(--w, 60%); } }
+
+/* komentar: selector .pg-row */
+.pg-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--t2);
+  margin-bottom: 6px;
+}
+/* komentar: selector .pg-row b */
+.pg-row b { color: var(--n); }
+
+/* ---------- Badge Status ----------
+   Label pil kecil untuk menandai status (ok, warn, no, info, netral). */
+/* komentar: selector .bd */
+.bd {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+/* komentar: selector .bd.ok */
+.bd.ok { background: var(--ok-2); color: #065f46; }
+/* komentar: selector .bd.warn */
+.bd.warn { background: var(--warn-2); color: #92400e; }
+/* komentar: selector .bd.no */
+.bd.no { background: var(--no-2); color: #7f1d1d; }
+/* komentar: selector .bd.info */
+.bd.info { background: var(--info-2); color: #1e4275; }
+/* komentar: selector .bd.netral */
+.bd.netral { background: var(--b); color: var(--t); }
+
+/* ---------- Tombol (.btn) ----------
+   Gaya tombol utama, tombol kecil, ghost, varian warna, dan state disabled. */
+/* komentar: selector .btn */
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--pri);
+  color: #fff;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 9px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px #2b5d9e33;
+  transition: var(--tr);
+  text-decoration: none;
+}
+/* komentar: selector .btn:hover */
+.btn:hover { background: var(--pri-d); transform: translateY(-1px); box-shadow: 0 4px 12px #2b5d9e44; }
+/* komentar: selector .btn:active */
+.btn:active { transform: translateY(0); }
+/* komentar: selector .btn.kecil */
+.btn.kecil { padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+/* komentar: selector .btn.ghost */
+.btn.ghost {
+  background: var(--card);
+  color: var(--n);
+  border: 1px solid var(--b);
+  box-shadow: none;
+}
+/* komentar: selector .btn.ghost:hover */
+.btn.ghost:hover { background: var(--pri-2); color: var(--pri-d); border-color: var(--pri-l); }
+/* komentar: selector .btn.merah */
+.btn.merah { background: var(--acc); box-shadow: 0 2px 8px #c1272d33; }
+/* komentar: selector .btn.merah:hover */
+.btn.merah:hover { background: #9f1f24; }
+/* komentar: selector .btn.ok */
+.btn.ok { background: var(--ok); box-shadow: 0 2px 8px #10b98133; }
+/* komentar: selector .btn.ok:hover */
+.btn.ok:hover { background: #059669; }
+/* komentar: selector .btn.o */
+.btn.o { background: var(--warn); box-shadow: 0 2px 8px #f59e0b33; }
+/* komentar: selector .btn.o:hover */
+.btn.o:hover { background: #d97706; }
+/* komentar: selector .btn[disabled], .btn.disabled */
+.btn[disabled], .btn.disabled {
+  background: var(--b) !important;
+  color: var(--t2) !important;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none !important;
+}
+
+/* ---------- Tabel Data ----------
+   Wrapper scrollable horizontal dan styling baris zebra + hover. */
+/* komentar: selector .table-wrap */
+.table-wrap { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--b); }
+/* komentar: selector .table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card);
+  text-align: left;
+  min-width: 600px;
+}
+/* komentar: selector .table th, .table td */
+.table th, .table td { padding: 12px 14px; border-bottom: 1px solid var(--b); white-space: nowrap; }
+/* komentar: selector .table th */
+.table th {
+  background: #f8fafc;
+  color: var(--n);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+/* komentar: selector .table tbody tr */
+.table tbody tr { transition: var(--tr); }
+/* komentar: selector .table tbody tr:nth-child(even) */
+.table tbody tr:nth-child(even) { background: #fafbfc; }
+/* komentar: selector .table tbody tr:hover */
+.table tbody tr:hover { background: var(--pri-2); }
+/* komentar: selector .table tbody tr:last-child td */
+.table tbody tr:last-child td { border-bottom: 0; }
+/* komentar: selector .table .col-center */
+.table .col-center { text-align: center; }
+/* komentar: selector .table .col-right */
+.table .col-right { text-align: right; }
+/* komentar: selector .table td strong */
+.table td strong { color: var(--n); }
+/* komentar: selector .table input */
+.table input { width: 80px; padding: 4px 8px; text-align: center; }
+
+/* ---------- Formulir & Input ----------
+   Layout form grid/row, label, input, select, textarea, dan state readonly. */
+/* komentar: selector .form */
+.form { display: grid; gap: 14px; }
+/* komentar: selector .form-row */
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+/* komentar: selector .form-row > * */
+.form-row > * { flex: 1; min-width: 200px; }
+
+/* komentar: selector label */
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--n);
+}
+/* komentar: selector label small */
+label small { font-weight: 400; color: var(--t2); font-size: 12px; }
+
+/* komentar: selector input, select, textarea */
+input, select, textarea {
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--b);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--n);
+  width: 100%;
+  transition: var(--tr);
+}
+/* komentar: selector input:hover, select:hover, textarea:hover */
+input:hover, select:hover, textarea:hover { border-color: #cbd5e1; }
+/* komentar: selector input:focus, select:focus, textarea:focus */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pri);
+  box-shadow: 0 0 0 3px #2b5d9e22;
+}
+/* komentar: selector input[readonly] */
+input[readonly] { background: #f8fafc; color: var(--t); cursor: not-allowed; }
+/* komentar: selector textarea */
+textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+/* ---------- Validasi Form (Error State) ----------
+   Menandai field yang tidak valid dan menampilkan pesan kesalahan di bawah input. */
+/* komentar: selector .err-msg */
+.err-msg {
+  color: var(--acc) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  margin-top: 4px;
+  display: block;
+  line-height: 1.3;
+}
+/* komentar: selector input.error, select.error, textarea.error */
+input.error, select.error, textarea.error {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 3px rgba(193, 39, 45, 0.15) !important;
+  background-color: #fef5f5 !important;
+}
+/* komentar: selector input.error:focus, select.error:focus, textarea.error:focus */
+input.error:focus, select.error:focus, textarea.error:focus {
+  box-shadow: 0 0 0 3px rgba(193, 39, 45, 0.3) !important;
+}
+
+/* ---------- Dropzone Unggah Berkas ----------
+   Area garis putus-putus untuk memilih atau menjatuhkan file unggahan. */
+/* komentar: selector .dropzone */
+.dropzone {
+  border: 2px dashed var(--b);
+  padding: 32px 20px;
+  text-align: center;
+  border-radius: var(--r);
+  background: #f8fafc;
+  transition: var(--tr);
+}
+/* komentar: selector .dropzone:hover */
+.dropzone:hover { border-color: var(--pri); background: var(--pri-2); }
+/* komentar: selector .dropzone input */
+.dropzone input { display: block; margin: 0 auto; width: auto; }
+
+/* ---------- Info Box ----------
+   Kotak pemberitahuan dengan garis aksen kiri dan varian warna (info, warn, ok, no). */
+/* komentar: selector .info-box */
+.info-box {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--info-2);
+  color: #1e4275;
+  border-left: 4px solid var(--info);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+/* komentar: selector .info-box.warn */
+.info-box.warn { background: var(--warn-2); color: #92400e; border-color: var(--warn); }
+/* komentar: selector .info-box.ok */
+.info-box.ok { background: var(--ok-2); color: #065f46; border-color: var(--ok); }
+/* komentar: selector .info-box.no */
+.info-box.no { background: var(--acc-2); color: #7f1d1d; border-color: var(--acc); }
+/* komentar: selector .info-box svg */
+.info-box svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ---------- Activity Log ----------
+   Daftar linimasa aktivitas pengguna dengan avatar inisial. */
+/* komentar: selector .activity */
+.activity { display: flex; flex-direction: column; gap: 2px; }
+/* komentar: selector .activity-item */
+.activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  transition: var(--tr);
+}
+/* komentar: selector .activity-item:hover */
+.activity-item:hover { background: var(--pri-2); }
+/* komentar: selector .activity-item .act-av */
+.activity-item .act-av {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pri-2);
+  color: var(--pri);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+/* komentar: selector .activity-item .act-body */
+.activity-item .act-body { flex: 1; min-width: 0; }
+/* komentar: selector .activity-item .act-body p */
+.activity-item .act-body p { color: var(--n); font-size: 13px; line-height: 1.5; }
+/* komentar: selector .activity-item .act-body p a */
+.activity-item .act-body p a { color: var(--pri); font-weight: 600; }
+/* komentar: selector .activity-item .act-body p a:hover */
+.activity-item .act-body p a:hover { text-decoration: underline; }
+/* komentar: selector .activity-item .act-body small */
+.activity-item .act-body small { color: var(--t2); font-size: 12px; }
+
+/* ---------- Empty State ----------
+   Tampilan placeholder ketika data tabel atau daftar masih kosong. */
+/* komentar: selector .empty */
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--t2);
+  font-size: 14px;
+}
+/* komentar: selector .empty svg */
+.empty svg { opacity: .4; margin-bottom: 12px; }
+
+/* ---------- Chip Filter ----------
+   Tombol filter berbentuk pil untuk menyaring data kategori/paket. */
+/* komentar: selector .chip-row */
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+/* komentar: selector .chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--b);
+  border-radius: 99px;
+  background: var(--card);
+  font-size: 13px;
+  color: var(--t);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--tr);
+}
+/* komentar: selector .chip:hover */
+.chip:hover { border-color: var(--pri); color: var(--pri-d); }
+/* komentar: selector .chip.aktif */
+.chip.aktif {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: #fff;
+  box-shadow: 0 4px 10px #2b5d9e33;
+}
+
+/* ---------- Toast Notifikasi & Modal Konfirmasi ----------
+   Notifikasi melayang di pojok kanan atas dan dialog konfirmasi di tengah layar. */
+/* komentar: selector .toast */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border-radius: var(--r);
+  background: var(--n);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--sh-lg);
+  opacity: 0;
+  transform: translateX(40px);
+  transition: .3s ease;
+  max-width: 340px;
+}
+/* komentar: selector .toast.show */
+.toast.show { opacity: 1; transform: translateX(0); }
+/* komentar: selector .toast-ok */
+.toast-ok { background: var(--ok); }
+/* komentar: selector .toast-warn */
+.toast-warn { background: var(--warn); }
+/* komentar: selector .toast-no */
+.toast-no { background: var(--acc); border-left: 4px solid #fff; }
+/* komentar: selector .toast-info */
+.toast-info { background: var(--pri); }
+
+/* komentar: selector .modal-overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #0f1e3a99;
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  transition: .2s ease;
+}
+/* komentar: selector .modal-overlay.show */
+.modal-overlay.show { opacity: 1; }
+/* komentar: selector .modal-box */
+.modal-box {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--sh-lg);
+  transform: scale(.95);
+  transition: .2s ease;
+}
+/* komentar: selector .modal-overlay.show .modal-box */
+.modal-overlay.show .modal-box { transform: scale(1); }
+/* komentar: selector .modal-box h3 */
+.modal-box h3 { color: var(--n); font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+/* komentar: selector .modal-box p */
+.modal-box p { color: var(--t); font-size: 14px; margin-bottom: 20px; }
+/* komentar: selector .modal-actions */
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }

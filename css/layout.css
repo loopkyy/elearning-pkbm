@@ -1,0 +1,282 @@
+﻿/* ==========================================================================
+   LAYOUT STYLESHEET — E-Learning PKBM Alimmutamad
+   Berisi struktur grid aplikasi (sidebar + main area), navigasi sidebar,
+   profil pengguna di footer sidebar, topbar, tombol hamburger, backdrop,
+   serta aturan responsif untuk tablet dan ponsel.
+   ========================================================================== */
+
+/* ---------- Grid Utama Aplikasi ----------
+   Membagi layar menjadi kolom sidebar tetap dan area konten utama yang fleksibel. */
+/* komentar: selector .app */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar Navigasi ----------
+   Panel navigasi vertikal di sisi kiri yang menempel (sticky) saat halaman di-scroll. */
+/* komentar: selector .sidebar */
+.sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--b);
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 20;
+}
+
+/* Header Brand / Logo di bagian atas sidebar */
+/* komentar: selector .sidebar .brand */
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 20px;
+  border-bottom: 1px solid var(--b);
+  margin-bottom: 12px;
+}
+/* komentar: selector .sidebar .brand-logo */
+.sidebar .brand-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 3px;
+  object-fit: contain;
+  box-shadow: 0 2px 8px #0f1e3a1a;
+  border: 1px solid var(--b);
+}
+/* komentar: selector .sidebar .brand-text */
+.sidebar .brand-text { line-height: 1.2; flex: 1; min-width: 0; }
+/* komentar: selector .sidebar .brand-text b */
+.sidebar .brand-text b {
+  color: var(--n);
+  font-size: 14px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* komentar: selector .sidebar .brand-text small */
+.sidebar .brand-text small { color: var(--t2); font-size: 11px; }
+
+/* Label kategori menu di sidebar */
+/* komentar: selector .sidebar .nav-section */
+.sidebar .nav-section {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 14px 10px 6px;
+}
+
+/* Item tautan navigasi sidebar beserta status hover & aktif */
+/* komentar: selector .sidebar .nav-link */
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  color: var(--t);
+  font-weight: 500;
+  font-size: 14px;
+  transition: var(--tr);
+  cursor: pointer;
+}
+/* komentar: selector .sidebar .nav-link svg */
+.sidebar .nav-link svg { flex-shrink: 0; width: 18px; height: 18px; opacity: .7; }
+/* komentar: selector .sidebar .nav-link:hover */
+.sidebar .nav-link:hover {
+  background: var(--pri-2);
+  color: var(--pri-d);
+}
+/* komentar: selector .sidebar .nav-link:hover svg */
+.sidebar .nav-link:hover svg { opacity: 1; }
+/* komentar: selector .sidebar .nav-link.aktif */
+.sidebar .nav-link.aktif {
+  background: var(--pri);
+  color: #fff;
+  box-shadow: 0 2px 8px #2b5d9e33;
+}
+/* komentar: selector .sidebar .nav-link.aktif svg */
+.sidebar .nav-link.aktif svg { opacity: 1; }
+
+/* Badge penghitung notifikasi pada menu sidebar */
+/* komentar: selector .sidebar .nav-link .badge */
+.sidebar .nav-link .badge {
+  margin-left: auto;
+  background: var(--acc);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+/* komentar: selector .sidebar .nav-link.aktif .badge */
+.sidebar .nav-link.aktif .badge { background: #ffffff33; }
+
+/* Footer sidebar berisi ringkasan akun pengguna */
+/* komentar: selector .sidebar .sidebar-foot */
+.sidebar .sidebar-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--b);
+}
+/* komentar: selector .sidebar-user */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: var(--tr);
+}
+/* komentar: selector .sidebar-user:hover */
+.sidebar-user:hover { background: var(--pri-2); }
+/* komentar: selector .sidebar-user .av */
+.sidebar-user .av {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pri);
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+/* komentar: selector .sidebar-user .info */
+.sidebar-user .info { line-height: 1.2; flex: 1; min-width: 0; }
+/* komentar: selector .sidebar-user .info b */
+.sidebar-user .info b {
+  display: block;
+  color: var(--n);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* komentar: selector .sidebar-user .info small */
+.sidebar-user .info small { color: var(--t2); font-size: 11px; }
+
+/* ---------- Area Konten Utama & Topbar ----------
+   Menampung judul halaman, tombol aksi, dan seluruh isi dashboard/halaman. */
+/* komentar: selector .main */
+.main {
+  padding: 28px 32px;
+  min-width: 0;
+}
+/* komentar: selector .main-topbar */
+.main-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+/* komentar: selector .main-topbar h1 */
+.main-topbar h1 {
+  font-size: 24px;
+  color: var(--n);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+/* komentar: selector .main-topbar p */
+.main-topbar p { color: var(--t2); font-size: 14px; margin-top: 2px; }
+/* komentar: selector .main-topbar .actions */
+.main-topbar .actions { display: flex; gap: 8px; align-items: center; }
+
+/* Tombol menu hamburger (tampil hanya pada layar kecil/mobile) */
+/* komentar: selector .btn-hamburger */
+.btn-hamburger {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--b);
+  border-radius: var(--r-sm);
+  padding: 8px;
+  cursor: pointer;
+  color: var(--n);
+}
+
+/* ---------- Backdrop Sidebar Mobile ----------
+   Lapisan gelap di belakang drawer sidebar ketika dibuka pada layar sempit. */
+/* komentar: selector .sidebar-backdrop */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 30, 58, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 89;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+/* komentar: selector .sidebar-backdrop.show */
+.sidebar-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Responsif Layout (Tablet & Mobile) ----------
+   Mengubah sidebar menjadi drawer geser dan menyesuaikan kolom grid. */
+/* komentar: selector @media (max-width: 900px) */
+@media (max-width: 900px) {
+/* komentar: selector .app */
+  .app { grid-template-columns: 1fr; }
+/* komentar: selector .sidebar */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+    box-shadow: var(--sh-lg);
+    z-index: 90;
+  }
+/* komentar: selector .sidebar.open */
+  .sidebar.open { transform: translateX(0); }
+/* komentar: selector .main */
+  .main { padding: 20px 16px; }
+/* komentar: selector .btn-hamburger */
+  .btn-hamburger { display: inline-flex; }
+/* komentar: selector .grid-2, .grid-3 */
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+/* komentar: selector .grid-4 */
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+/* komentar: selector .main-topbar h1 */
+  .main-topbar h1 { font-size: 20px; }
+}
+
+/* komentar: selector @media (max-width: 560px) */
+@media (max-width: 560px) {
+/* komentar: selector .main-topbar */
+  .main-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+/* komentar: selector .main-topbar .actions */
+  .main-topbar .actions { width: 100%; }
+/* komentar: selector .main-topbar .actions .btn */
+  .main-topbar .actions .btn { flex: 1; }
+/* komentar: selector .grid-4 */
+  .grid-4 { grid-template-columns: 1fr; }
+/* komentar: selector .card */
+  .card { padding: 16px; }
+}
