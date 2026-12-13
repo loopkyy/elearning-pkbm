@@ -7,7 +7,6 @@
 
 /* ---------- Modal Preview Materi ----------
    Overlay layar penuh untuk menampilkan PDF, gambar, atau video embed materi. */
-/* komentar: selector .modal-preview */
 .modal-preview {
   position: fixed;
   inset: 0;
@@ -20,10 +19,8 @@
   pointer-events: none;
   transition: .2s;
 }
-/* komentar: selector .modal-preview.show */
 .modal-preview.show { opacity: 1; pointer-events: auto; }
 
-/* komentar: selector .modal-preview-header */
 .modal-preview-header {
   background: var(--card);
   padding: 12px 20px;
@@ -32,11 +29,9 @@
   align-items: center;
   border-bottom: 1px solid var(--b);
 }
-/* komentar: selector .modal-preview-header h3 */
 .modal-preview-header h3 { font-size: 16px; color: var(--n); margin: 0; }
 
 /* Tombol tutup modal preview di pojok kanan atas */
-/* komentar: selector .btn-tutup-preview */
 .btn-tutup-preview {
   background: var(--acc-2);
   color: var(--acc);
@@ -51,10 +46,8 @@
   place-items: center;
   transition: .2s;
 }
-/* komentar: selector .btn-tutup-preview:hover */
 .btn-tutup-preview:hover { background: var(--acc); color: #fff; }
 
-/* komentar: selector .modal-preview-body */
 .modal-preview-body {
   flex: 1;
   padding: 20px;
@@ -65,19 +58,16 @@
 }
 .modal-preview-body iframe,
 .modal-preview-body img,
-/* komentar: selector .modal-preview-body embed */
 .modal-preview-body embed {
   max-width: 100%;
   max-height: 100%;
   border-radius: 8px;
   box-shadow: 0 10px 30px #000;
 }
-/* komentar: selector .modal-preview-body iframe */
 .modal-preview-body iframe { width: 800px; height: 450px; border: 0; }
 
 /* ---------- Thumbnail Kartu Video ----------
    Menampilkan pratinjau video 16:9 dengan tombol play merah di tengah. */
-/* komentar: selector .video-thumb */
 .video-thumb {
   position: relative;
   width: 100%;
@@ -88,7 +78,6 @@
   margin-bottom: 16px;
   cursor: pointer;
 }
-/* komentar: selector .video-thumb img */
 .video-thumb img {
   width: 100%;
   height: 100%;
@@ -96,9 +85,7 @@
   opacity: 0.7;
   transition: opacity .3s;
 }
-/* komentar: selector .video-thumb:hover img */
 .video-thumb:hover img { opacity: 1; }
-/* komentar: selector .video-thumb::after */
 .video-thumb::after {
   content: "▶";
   position: absolute;
